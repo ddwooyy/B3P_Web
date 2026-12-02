@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bintang Bali Lab – Unit Usaha PT Bintang Bali Bina Persada</title>
+    <link rel="icon" type="image/png" href="foto_bintangbalilab/logo.png">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+       Reset & Base Styles
+       ========================================================================== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --color-primary: #15374a;
+            --color-primary-dark: #0f2836;
+            --color-text-dark: #1e293b;
+            --color-text-muted: #64748b;
+            --color-white: #ffffff;
+            --color-accent-blue: #0284c7;
+            --color-band-bg: #dbe4e7;
+            --transition-smooth: all 0.25s ease;
+            --container-max-width: 1240px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--color-text-dark);
+            background-color: var(--color-white);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            border: none;
+            background: none;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ==========================================================================
+       Header & Navigation Bar
+       ========================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--color-white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            transition: var(--transition-smooth);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            height: 52px;
+            width: auto;
+            max-height: 52px;
+            object-fit: contain;
+            display: block;
+            transition: var(--transition-smooth);
+        }
+
+        .navbar-brand:hover .brand-logo {
+            opacity: 0.92;
+            transform: scale(1.02);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 1.75rem;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #23272f;
+            padding: 0.5rem 0;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-primary);
+            transition: width 0.25s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .search-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: #1e293b;
+            transition: var(--transition-smooth);
+        }
+
+        .search-btn:hover {
+            background-color: #f1f5f9;
+            color: var(--color-primary);
+        }
+
+        .btn-contact {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            font-size: 0.925rem;
+            font-weight: 600;
+            padding: 0.65rem 1.6rem;
+            border-radius: 9999px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 3px 8px rgba(21, 55, 74, 0.2);
+        }
+
+        .btn-contact:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(21, 55, 74, 0.28);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: #1e293b;
+            transition: var(--transition-smooth);
+            border-radius: 2px;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* ==========================================================================
+       Hero Section — Bintang Bali Lab
+       ========================================================================== */
+        .hero-section {
+            position: relative;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            padding: 2.5rem 0;
+            background:
+                linear-gradient(to right,
+                    rgba(15, 28, 38, 0.66) 0%,
+                    rgba(15, 28, 38, 0.42) 55%,
+                    rgba(15, 28, 38, 0.16) 100%),
+                url('foto_bintangbalilab/hero.jpg') center center / cover no-repeat;
+            color: var(--color-white);
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 680px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .hero-eyebrow {
+            font-size: 1rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 0.25rem;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-title {
+            font-size: clamp(2.1rem, 4vw, 2.85rem);
+            font-weight: 700;
+            line-height: 1.18;
+            color: var(--color-white);
+            margin-bottom: 0.45rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+            letter-spacing: -0.015em;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.92);
+            line-height: 1.55;
+            margin-bottom: 1rem;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.84);
+        }
+
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.84);
+            transition: var(--transition-smooth);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--color-white);
+            text-decoration: underline;
+        }
+
+        .breadcrumb-sep {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            user-select: none;
+        }
+
+        .breadcrumb-active {
+            color: #d9e89e;
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+       Section: Lab Overview Card Over Photo
+       ========================================================================== */
+        .lab-showcase-section {
+            padding: 3.5rem 0 2.75rem 0;
+            background-color: var(--color-white);
+        }
+
+        .lab-showcase-card {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            background:
+                linear-gradient(to right,
+                    rgba(12, 22, 32, 0.84) 0%,
+                    rgba(12, 22, 32, 0.72) 60%,
+                    rgba(12, 22, 32, 0.48) 100%),
+                url('foto_bintangbalilab/lab.jpeg') center center / cover no-repeat;
+            padding: 2.75rem 2.75rem;
+            display: grid;
+            grid-template-columns: 1.45fr 0.78fr;
+            gap: 2.75rem;
+            align-items: center;
+            box-shadow: 0 18px 40px -12px rgba(12, 22, 32, 0.25);
+        }
+
+        .lab-showcase-left {
+            color: var(--color-white);
+        }
+
+        .lab-badge-header {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 1.65rem;
+        }
+
+        .lab-emblem-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.94);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+            color: var(--color-primary);
+        }
+
+        .lab-emblem-circle svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .lab-badge-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-white);
+            line-height: 1.2;
+        }
+
+        .lab-badge-sub {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.84);
+        }
+
+        .lab-lead-heading {
+            font-size: clamp(1.1rem, 1.6vw, 1.28rem);
+            font-weight: 700;
+            line-height: 1.45;
+            color: var(--color-white);
+            margin-bottom: 0.9rem;
+            max-width: 560px;
+        }
+
+        .lab-lead-desc {
+            font-size: 0.92rem;
+            line-height: 1.68;
+            color: rgba(255, 255, 255, 0.88);
+            margin-bottom: 1.75rem;
+            max-width: 600px;
+        }
+
+        .lab-focus-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.92);
+            margin-bottom: 1rem;
+        }
+
+        .lab-focus-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem 2rem;
+        }
+
+        .lab-focus-item-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--color-white);
+            margin-bottom: 0.25rem;
+        }
+
+        .lab-focus-item-desc {
+            font-size: 0.815rem;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        /* Floating Right Innovation Card */
+        .lab-highlight-card {
+            background-color: var(--color-white);
+            border-radius: 22px;
+            padding: 1.75rem 1.5rem 2rem 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 20px 42px rgba(0, 0, 0, 0.22);
+        }
+
+        .highlight-eyebrow {
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: #0f1e2a;
+            margin-bottom: 1.15rem;
+        }
+
+        .highlight-thumb-wrap {
+            width: 100%;
+            border-radius: 14px;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            background-color: #f1f5f9;
+            margin-bottom: 1.35rem;
+        }
+
+        .highlight-thumb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .lab-highlight-card:hover .highlight-thumb-img {
+            transform: scale(1.04);
+        }
+
+        .highlight-product-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0f1e2a;
+            margin-bottom: 0.65rem;
+        }
+
+        .highlight-product-desc {
+            font-size: 0.845rem;
+            line-height: 1.6;
+            color: #475569;
+            max-width: 270px;
+        }
+
+        /* ==========================================================================
+       Section: Teknologi yang Kami Kembangkan
+       ========================================================================== */
+        .tech-section {
+            padding: 3rem 0 4.5rem 0;
+            background-color: var(--color-white);
+        }
+
+        .tech-header {
+            margin-bottom: 2.75rem;
+            max-width: 780px;
+        }
+
+        .section-tagline {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            margin-bottom: 0.6rem;
+        }
+
+        .tech-title {
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            font-weight: 800;
+            color: #0f1e2a;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.65rem;
+            line-height: 1.25;
+        }
+
+        .tech-subtitle {
+            font-size: 0.975rem;
+            line-height: 1.65;
+            color: #334155;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.85rem;
+        }
+
+        .tech-card {
+            background-color: var(--color-white);
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 14px rgba(15, 30, 42, 0.03);
+            transition: var(--transition-smooth);
+        }
+
+        .tech-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(15, 30, 42, 0.08);
+            border-color: #cbd5e1;
+        }
+
+        .tech-media {
+            width: 100%;
+            height: 215px;
+            overflow: hidden;
+            background-color: #f1f5f9;
+        }
+
+        .tech-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .tech-card:hover .tech-img {
+            transform: scale(1.04);
+        }
+
+        .tech-body {
+            padding: 1.65rem 1.65rem 1.5rem 1.65rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .tech-card-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #0f1e2a;
+            text-align: center;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.85rem;
+        }
+
+        .tech-card-sublabel {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #0f1e2a;
+            margin-bottom: 0.45rem;
+        }
+
+        .tech-card-desc {
+            font-size: 0.865rem;
+            line-height: 1.6;
+            color: #475569;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .tech-card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.865rem;
+            font-weight: 600;
+            color: var(--color-accent-blue);
+            align-self: flex-start;
+            transition: var(--transition-smooth);
+        }
+
+        .tech-card-link svg {
+            width: 15px;
+            height: 15px;
+            transition: transform 0.25s ease;
+        }
+
+        .tech-card-link:hover {
+            color: #0369a1;
+        }
+
+        .tech-card-link:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* ==========================================================================
+       Section: Proses Inovasi (Bagaimana Kami Berinovasi?)
+       ========================================================================== */
+        .process-band {
+            background-color: var(--color-band-bg);
+            padding: 2.5rem 0;
+        }
+
+        .process-layout {
+            display: grid;
+            grid-template-columns: 0.95fr 1.65fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .process-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-bottom: 0.45rem;
+        }
+
+        .process-eyebrow::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #94a3b8;
+        }
+
+        .process-heading {
+            font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+            font-weight: 800;
+            color: #0f1e2a;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.015em;
+        }
+
+        .process-desc {
+            font-size: 0.875rem;
+            line-height: 1.55;
+            color: #475569;
+            max-width: 310px;
+        }
+
+        .process-steps {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .process-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .process-icon-circle {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background-color: var(--color-white);
+            border: 1px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0f1e2a;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 4px 10px rgba(15, 30, 42, 0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .process-step:hover .process-icon-circle {
+            transform: translateY(-2px);
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .process-icon-circle svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .process-step-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #0f1e2a;
+            margin-bottom: 0.2rem;
+        }
+
+        .process-step-desc {
+            font-size: 0.74rem;
+            line-height: 1.4;
+            color: #475569;
+            max-width: 112px;
+        }
+
+        .process-arrow {
+            color: #94a3b8;
+            font-size: 1rem;
+            margin-top: 1.15rem;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        /* ==========================================================================
+       Section: CTA Banner (Kebun / Drone)
+       ========================================================================== */
+        .cta-banner-section {
+            padding: 2.25rem 0 4.5rem 0;
+            background-color: var(--color-white);
+        }
+
+        .cta-banner-card {
+            position: relative;
+            border-radius: 22px;
+            overflow: hidden;
+            background:
+                linear-gradient(to right,
+                    rgba(12, 26, 20, 0.78) 0%,
+                    rgba(12, 26, 20, 0.52) 55%,
+                    rgba(12, 26, 20, 0.24) 100%),
+                url('foto_bintangbalilab/kebun.png') center center / cover no-repeat;
+            padding: 2.5rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2.5rem;
+            box-shadow: 0 16px 36px -10px rgba(12, 26, 20, 0.25);
+        }
+
+        .cta-banner-content {
+            max-width: 660px;
+            color: var(--color-white);
+        }
+
+        .cta-banner-title {
+            font-size: clamp(1.55rem, 2.75vw, 2.1rem);
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.65rem;
+            color: var(--color-white);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        .cta-banner-desc {
+            font-size: clamp(0.9rem, 1.35vw, 1rem);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.94);
+            line-height: 1.6;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-cta-white {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            background-color: var(--color-white);
+            color: #0f1e2a;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 0.9rem 2.15rem;
+            border-radius: 9999px;
+            white-space: nowrap;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+            transition: var(--transition-smooth);
+            flex-shrink: 0;
+        }
+
+        .btn-cta-white svg {
+            width: 17px;
+            height: 17px;
+            transition: transform 0.25s ease;
+        }
+
+        .btn-cta-white:hover {
+            background-color: #f8fafc;
+            color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-cta-white:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* ==========================================================================
+       Site Footer
+       ========================================================================== */
+        .site-footer {
+            background-color: var(--color-white);
+            padding: 5rem 0 2.5rem 0;
+            border-top: 1px solid #f1f5f9;
+            width: 100%;
+        }
+
+        .footer-container {
+            width: 100%;
+            max-width: 100%;
+            padding: 0 clamp(2rem, 5vw, 5.5rem);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2.2fr 1fr 1.2fr 1.5fr;
+            gap: clamp(2rem, 4vw, 4.5rem);
+            align-items: flex-start;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .footer-logo {
+            height: 52px;
+            width: auto;
+            max-height: 52px;
+            object-fit: contain;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-tagline-main {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            margin-bottom: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .footer-description {
+            font-size: 0.875rem;
+            line-height: 1.7;
+            color: var(--color-text-muted);
+            max-width: 440px;
+        }
+
+        .footer-col-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            margin-bottom: 1.35rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .footer-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            transition: var(--transition-smooth);
+            display: inline-block;
+        }
+
+        .footer-link:hover {
+            color: var(--color-primary);
+            transform: translateX(3px);
+        }
+
+        .footer-contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .footer-contact-item svg {
+            width: 18px;
+            height: 18px;
+            color: var(--color-primary);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .footer-contact-item a {
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-contact-item a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer-bottom {
+            margin-top: 4.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.825rem;
+            color: #94a3b8;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-values {
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==========================================================================
+       Responsive Styles (Mobile & Tablet)
+       ========================================================================== */
+        @media (max-width: 1024px) {
+            .lab-showcase-card {
+                grid-template-columns: 1fr;
+                gap: 2.25rem;
+                padding: 2.25rem 2rem;
+            }
+
+            .process-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .process-desc {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .navbar {
+                height: 70px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: var(--color-white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1.5rem 2rem;
+                gap: 1.25rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+                transform: translateY(-10px);
+                opacity: 0;
+                pointer-events: none;
+                transition: all 0.3s ease-in-out;
+            }
+
+            .nav-menu.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .nav-link {
+                font-size: 1.05rem;
+                width: 100%;
+                display: block;
+            }
+
+            .nav-actions {
+                gap: 0.75rem;
+            }
+
+            .btn-contact {
+                padding: 0.55rem 1.25rem;
+                font-size: 0.85rem;
+            }
+
+            .hero-section {
+                min-height: 220px;
+                padding: 2.5rem 0;
+            }
+
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .process-steps {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.25rem;
+            }
+
+            .process-arrow {
+                display: none;
+            }
+
+            .process-step {
+                flex: 0 0 calc(33.33% - 1rem);
+            }
+
+            .cta-banner-card {
+                padding: 2.25rem 2rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+
+            .btn-cta-white {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.75rem;
+            }
+
+            .footer-brand {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .lab-focus-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-step {
+                flex: 0 0 calc(50% - 0.75rem);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .brand-logo {
+                height: 42px;
+                max-height: 42px;
+            }
+
+            .btn-contact {
+                display: none;
+            }
+
+            .nav-menu .mobile-contact {
+                display: block;
+                width: 100%;
+                margin-top: 0.5rem;
+            }
+
+            .nav-menu .mobile-contact .btn-contact {
+                display: inline-flex;
+                width: 100%;
+                text-align: center;
+            }
+
+            .lab-showcase-section {
+                padding: 2.25rem 0 2rem 0;
+            }
+
+            .lab-showcase-card {
+                padding: 1.65rem 1.25rem;
+                border-radius: 18px;
+            }
+
+            .tech-section {
+                padding: 2rem 0 3.25rem 0;
+            }
+
+            .cta-banner-section {
+                padding: 1.75rem 0 3.75rem 0;
+            }
+
+            .cta-banner-card {
+                padding: 2rem 1.35rem;
+                border-radius: 18px;
+            }
+
+            .footer-container {
+                padding: 0 1.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.25rem;
+            }
+
+            .footer-brand {
+                grid-column: span 1;
+            }
+
+            .footer-bottom {
+                margin-top: 3rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==========================================================================
+       Header / Navbar Section
+       ========================================================================== -->
+    <header class="site-header">
+        <div class="container">
+            <nav class="navbar" aria-label="Navigasi Utama">
+
+                <!-- Logo Brand -->
+                <a href="beranda.html" class="navbar-brand" aria-label="Beranda PT Bintang Bali Bina Persada">
+                    <img src="foto_bintangbalilab/logo PT.jpg" alt="Logo PT Bintang Bali Bina Persada"
+                        class="brand-logo" width="1466" height="1172">
+                </a>
+
+                <!-- Daftar Menu Navigasi -->
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item"><a href="beranda.html" class="nav-link">Beranda</a></li>
+                    <li class="nav-item"><a href="tentang-kami.html" class="nav-link">Tentang Kami</a></li>
+                    <li class="nav-item"><a href="unit-usaha.html" class="nav-link active">Unit Usaha</a></li>
+                    <li class="nav-item"><a href="visi-misi.html" class="nav-link">Visi &amp; Misi</a></li>
+                    <li class="nav-item"><a href="filosofi.html" class="nav-link">Filosofi</a></li>
+                    <li class="nav-item"><a href="manifesto.html" class="nav-link">Manifesto</a></li>
+                    <li class="nav-item"><a href="kontak.html" class="nav-link">Kontak</a></li>
+
+                    <!-- Tombol Hubungi Kami khusus di dalam dropdown mobile -->
+                    <li class="mobile-contact" style="display: none;">
+                        <a href="kontak.html" class="btn-contact">Hubungi Kami</a>
+                    </li>
+                </ul>
+
+                <!-- Action Buttons (Search & Hubungi Kami) -->
+                <div class="nav-actions">
+                    <!-- Tombol Pencarian -->
+                    <button class="search-btn" aria-label="Buka Pencarian" title="Cari">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+
+                    <!-- Tombol Hubungi Kami -->
+                    <a href="kontak.html" class="btn-contact">Hubungi Kami</a>
+
+                    <!-- Hamburger Menu Toggle (Mobile) -->
+                    <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu" aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ==========================================================================
+           Hero Section — Bintang Bali Lab
+           ========================================================================== -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <p class="hero-eyebrow">Unit Usaha</p>
+                    <h1 class="hero-title">Bintang Bali Lab</h1>
+                    <p class="hero-subtitle">Riset, Teknologi, dan Inovasi.</p>
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <a href="beranda.html">Beranda</a>
+                        <span class="breadcrumb-sep">&gt;</span>
+                        <a href="unit-usaha.html">Unit Usaha</a>
+                        <span class="breadcrumb-sep">&gt;</span>
+                        <span class="breadcrumb-active">Bintang Bali Lab</span>
+                    </nav>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           Lab Overview & Highlight Card Section
+           ========================================================================== -->
+        <section class="lab-showcase-section">
+            <div class="container">
+                <div class="lab-showcase-card">
+
+                    <!-- Kolom Kiri -->
+                    <div class="lab-showcase-left">
+                        <div class="lab-badge-header">
+                            <div class="lab-emblem-circle" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 3h6"></path>
+                                    <path d="M10 3v5.4L4.8 17.6A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 1.7-2.9L14 8.4V3">
+                                    </path>
+                                    <path d="M6.5 15.5h11"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="lab-badge-title">Bintang Bali Lab</h2>
+                                <p class="lab-badge-sub">Riset, Teknologi, dan Inovasi.</p>
+                            </div>
+                        </div>
+
+                        <p class="lab-lead-heading">
+                            Mengubah pengetahuan dan ide menjadi solusi teknologi yang dapat diterapkan
+                        </p>
+                        <p class="lab-lead-desc">
+                            Bintang Bali Lab merupakan unit usaha B3P yang berfokus pada penelitian, pengembangan
+                            teknologi, dan inovasi. Lab ini mengembangkan solusi berbasis teknologi untuk menjawab
+                            kebutuhan pendidikan, industri, pertanian, dan masyarakat.
+                        </p>
+
+                        <p class="lab-focus-label">FOKUS PROGRAM &amp; LAYANAN</p>
+                        <div class="lab-focus-grid">
+                            <div>
+                                <h3 class="lab-focus-item-title">Research &amp; Development</h3>
+                                <p class="lab-focus-item-desc">Penelitian dan pengembangan solusi inovatif.</p>
+                            </div>
+                            <div>
+                                <h3 class="lab-focus-item-title">Artificial Intelligence &amp; IoT</h3>
+                                <p class="lab-focus-item-desc">Pengembangan sistem cerdas dan perangkat terhubung.</p>
+                            </div>
+                            <div>
+                                <h3 class="lab-focus-item-title">Technology &amp; Automation</h3>
+                                <p class="lab-focus-item-desc">Pengembangan teknologi dan sistem otomasi.</p>
+                            </div>
+                            <div>
+                                <h3 class="lab-focus-item-title">Product &amp; Prototype Development</h3>
+                                <p class="lab-focus-item-desc">Mengembangkan ide menjadi prototype dan produk.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Floating Card Inovasi & Pengembangan -->
+                    <aside class="lab-highlight-card">
+                        <h2 class="highlight-eyebrow">INOVASI &amp; PENGEMBANGAN</h2>
+                        <div class="highlight-thumb-wrap">
+                            <img src="foto_bintangbalilab/sayur1.png"
+                                alt="TOYA Nadi - Sistem Monitoring Hidroponik" class="highlight-thumb-img"
+                                width="1200" height="800" loading="lazy">
+                        </div>
+                        <h3 class="highlight-product-title">TOYA Nadi</h3>
+                        <p class="highlight-product-desc">
+                            Sistem monitoring dan otomasi hidroponik yang membantu memantau kondisi budidaya serta
+                            mengelola sistem secara lebih praktis.
+                        </p>
+                    </aside>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           Section: Teknologi yang Kami Kembangkan
+           ========================================================================== -->
+        <section class="tech-section" id="teknologi">
+            <div class="container">
+                <div class="tech-header">
+                    <span class="section-tagline">INOVASI &amp; PENGEMBANGAN</span>
+                    <h2 class="tech-title">Teknologi yang Kami Kembangkan</h2>
+                    <p class="tech-subtitle">
+                        Setiap produk dikembangkan melalui proses riset dan pengembangan untuk menghasilkan solusi
+                        yang dapat diterapkan pada kebutuhan nyata.
+                    </p>
+                </div>
+
+                <div class="tech-grid">
+
+                    <!-- 1. TOYA -->
+                    <article class="tech-card" id="toya">
+                        <div class="tech-media">
+                            <img src="foto_bintangbalilab/toya.png" alt="TOYA - Smart Farming" class="tech-img"
+                                width="1400" height="788" loading="lazy">
+                        </div>
+                        <div class="tech-body">
+                            <h3 class="tech-card-title">TOYA</h3>
+                            <p class="tech-card-desc">
+                                Solusi teknologi pertanian yang dikembangkan untuk mendukung penerapan smart farming dan
+                                meningkatkan efisiensi proses budidaya.
+                            </p>
+                            <a href="kontak.html" class="tech-card-link">
+                                <span>Lihat Detail</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 2. TOYA NADI -->
+                    <article class="tech-card" id="toya-nadi">
+                        <div class="tech-media">
+                            <img src="foto_bintangbalilab/toyanadi.png"
+                                alt="TOYA NADI - Monitoring & Otomasi Hidroponik" class="tech-img" width="1400"
+                                height="933" loading="lazy">
+                        </div>
+                        <div class="tech-body">
+                            <h3 class="tech-card-title">TOYA NADI</h3>
+                            <p class="tech-card-desc">
+                                Sistem monitoring dan otomasi hidroponik yang membantu memantau kondisi sistem serta
+                                mengelola proses budidaya secara lebih praktis.
+                            </p>
+                            <a href="kontak.html" class="tech-card-link">
+                                <span>Lihat Detail</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 3. VICTOR -->
+                    <article class="tech-card" id="victor">
+                        <div class="tech-media">
+                            <img src="foto_bintangbalilab/victor.png"
+                                alt="VICTOR - Teknologi Simulasi dan Pembelajaran" class="tech-img" width="1400"
+                                height="785" loading="lazy">
+                        </div>
+                        <div class="tech-body">
+                            <h3 class="tech-card-title">VICTOR</h3>
+                            <p class="tech-card-sublabel">Teknologi Simulasi &amp; Pembelajaran</p>
+                            <p class="tech-card-desc">
+                                Platform simulasi pembelajaran yang dirancang untuk menghadirkan pengalaman belajar
+                                berbasis skenario, interaksi, dan pengambilan keputusan.
+                            </p>
+                            <a href="kontak.html" class="tech-card-link">
+                                <span>Lihat Detail</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           Section: Proses Inovasi (Bagaimana Kami Berinovasi?)
+           ========================================================================== -->
+        <section class="process-band" id="proses-inovasi">
+            <div class="container">
+                <div class="process-layout">
+
+                    <div>
+                        <span class="process-eyebrow">PROSES INOVASI</span>
+                        <h2 class="process-heading">Bagaimana Kami Berinovasi?</h2>
+                        <p class="process-desc">
+                            Dari ide hingga menjadi solusi nyata, kami melalui proses yang terstruktur dan
+                            berkelanjutan.
+                        </p>
+                    </div>
+
+                    <div class="process-steps">
+                        <!-- 1. Research -->
+                        <div class="process-step">
+                            <div class="process-icon-circle" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                            </div>
+                            <h3 class="process-step-title">Research</h3>
+                            <p class="process-step-desc">Menggali peluang dan kebutuhan.</p>
+                        </div>
+
+                        <span class="process-arrow" aria-hidden="true">&rarr;</span>
+
+                        <!-- 2. Design -->
+                        <div class="process-step">
+                            <div class="process-icon-circle" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 20h9"></path>
+                                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="process-step-title">Design</h3>
+                            <p class="process-step-desc">Merancang solusi yang tepat.</p>
+                        </div>
+
+                        <span class="process-arrow" aria-hidden="true">&rarr;</span>
+
+                        <!-- 3. Prototype -->
+                        <div class="process-step">
+                            <div class="process-icon-circle" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                                    </path>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                                </svg>
+                            </div>
+                            <h3 class="process-step-title">Prototype</h3>
+                            <p class="process-step-desc">Membuat model awal.</p>
+                        </div>
+
+                        <span class="process-arrow" aria-hidden="true">&rarr;</span>
+
+                        <!-- 4. Testing -->
+                        <div class="process-step">
+                            <div class="process-icon-circle" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                    <path
+                                        d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                    </path>
+                                    <path d="m9 14 2 2 4-4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="process-step-title">Testing</h3>
+                            <p class="process-step-desc">Menguji dan menyempurnakan.</p>
+                        </div>
+
+                        <span class="process-arrow" aria-hidden="true">&rarr;</span>
+
+                        <!-- 5. Product -->
+                        <div class="process-step">
+                            <div class="process-icon-circle" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                                </svg>
+                            </div>
+                            <h3 class="process-step-title">Product</h3>
+                            <p class="process-step-desc">Menghasilkan solusi siap digunakan.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           Section: CTA Banner (Kebun)
+           ========================================================================== -->
+        <section class="cta-banner-section">
+            <div class="container">
+                <div class="cta-banner-card">
+                    <div class="cta-banner-content">
+                        <h2 class="cta-banner-title">
+                            Bersama teknologi<br>kita wujudkan masa depan yang lebih baik
+                        </h2>
+                        <p class="cta-banner-desc">
+                            Bintang Bali Lab hadir untuk berkolaborasi dalam mengembangkan solusi inovatif dan
+                            teknologi yang memberikan dampak nyata.
+                        </p>
+                    </div>
+                    <a href="kontak.html" class="btn-cta-white">
+                        <span>Hubungi Kami</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================================================
+       Site Footer
+       ========================================================================== -->
+    <footer class="site-footer" id="kontak">
+        <div class="footer-container">
+            <div class="footer-grid">
+
+                <!-- Kolom 1: Profil Perusahaan -->
+                <div class="footer-brand">
+                    <img src="foto_bintangbalilab/logo PT.jpg" alt="Logo PT Bintang Bali Bina Persada"
+                        class="footer-logo" width="1466" height="1172" loading="lazy">
+                    <p class="footer-tagline-main">Enriching Education, Empowering Expertise, Elevating Experience.</p>
+                    <p class="footer-description">
+                        Menghubungkan dunia pendidikan, penelitian, teknologi, industri, penerbitan, agrikultur, serta
+                        hospitality dalam satu ekosistem inovasi yang berkelanjutan.
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Navigasi -->
+                <div class="footer-col">
+                    <h3 class="footer-col-title">NAVIGASI</h3>
+                    <ul class="footer-links">
+                        <li><a href="beranda.html" class="footer-link">BERANDA</a></li>
+                        <li><a href="tentang-kami.html" class="footer-link">TENTANG KAMI</a></li>
+                        <li><a href="unit-usaha.html" class="footer-link">UNIT USAHA</a></li>
+                        <li><a href="visi-misi.html" class="footer-link">VISI MISI</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Eksplorasi -->
+                <div class="footer-col">
+                    <h3 class="footer-col-title">EKSPLORASI</h3>
+                    <ul class="footer-links">
+                        <li><a href="filosofi.html" class="footer-link">FILOSOFI PERUSAHAAN</a></li>
+                        <li><a href="manifesto.html" class="footer-link">THE B3P MANIFESTO</a></li>
+                        <li><a href="kontak.html" class="footer-link">KONTAK</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Kantor Pusat -->
+                <div class="footer-col">
+                    <h3 class="footer-col-title">KANTOR PUSAT</h3>
+                    <ul class="footer-contact-list">
+                        <li class="footer-contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>Denpasar &amp; Badung, Bali Indonesia</span>
+                        </li>
+                        <li class="footer-contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                            <a href="mailto:info@bintangbalibp.com">info@bintangbalibp.com</a>
+                        </li>
+                        <li class="footer-contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                </path>
+                            </svg>
+                            <a href="tel:+623618900123">+62 361 8900 123</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 PT Bintang Bali Bina Persada. All rights reserved.</p>
+                <p class="footer-values">Knowledge &bull; Innovation &bull; Product &bull; Experience &bull; Impact</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+       JavaScript Interaktif (Toggle Mobile Menu & Responsive Handling)
+       ========================================================================== -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', () => {
+                const isOpen = navMenu.classList.toggle('open');
+                menuToggle.classList.toggle('active');
+                menuToggle.setAttribute('aria-expanded', isOpen);
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('open');
+                    menuToggle.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', false);
+                });
+            });
+        }
+    </script>
+
+</body>
+
+</html>
