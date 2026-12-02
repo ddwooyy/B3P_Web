@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami – PT Bintang Bali Bina Persada</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+       Reset & Base Styles
+       ========================================================================== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --color-primary: #15374a;
+            --color-primary-dark: #0f2836;
+            --color-text-dark: #1e293b;
+            --color-text-muted: #64748b;
+            --color-white: #ffffff;
+            --color-gold: #f4c062;
+            --transition-smooth: all 0.25s ease;
+            --container-max-width: 1240px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--color-text-dark);
+            background-color: #f8fafc;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            border: none;
+            background: none;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ==========================================================================
+       Header & Navigation Bar
+       ========================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--color-white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            transition: var(--transition-smooth);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+        }
+
+        /* Logo Area */
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            height: 52px;
+            width: auto;
+            max-height: 52px;
+            object-fit: contain;
+            display: block;
+            transition: var(--transition-smooth);
+        }
+
+        .navbar-brand:hover .brand-logo {
+            opacity: 0.92;
+            transform: scale(1.02);
+        }
+
+        /* Menu Navigasi Tengah */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 1.75rem;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #23272f;
+            padding: 0.5rem 0;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--color-primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-primary);
+            transition: width 0.25s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Actions Kanan (Search & CTA Button) */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .search-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: #1e293b;
+            transition: var(--transition-smooth);
+        }
+
+        .search-btn:hover {
+            background-color: #f1f5f9;
+            color: var(--color-primary);
+        }
+
+        .btn-contact {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            font-size: 0.925rem;
+            font-weight: 600;
+            padding: 0.65rem 1.6rem;
+            border-radius: 9999px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 3px 8px rgba(21, 55, 74, 0.2);
+        }
+
+        .btn-contact:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(21, 55, 74, 0.28);
+        }
+
+        /* Mobile Hamburger Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: #1e293b;
+            transition: var(--transition-smooth);
+            border-radius: 2px;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* ==========================================================================
+       Hero Section — Tentang Kami (Banner pendek seperti referensi)
+       ========================================================================== */
+        .hero-section {
+            position: relative;
+            min-height: 240px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(to right,
+                    rgba(15, 30, 42, 0.7) 0%,
+                    rgba(15, 30, 42, 0.45) 50%,
+                    rgba(15, 30, 42, 0.2) 100%),
+                url('assets/sawah.jpg') center 35% / cover no-repeat;
+            color: var(--color-white);
+            overflow: hidden;
+        }
+
+        .hero-content {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .hero-tagline {
+            display: none;
+        }
+
+        .hero-title {
+            font-size: clamp(2.1rem, 4vw, 2.85rem);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--color-white);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+            letter-spacing: -0.01em;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 760px;
+            line-height: 1.6;
+            margin-bottom: 1.15rem;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.78);
+        }
+
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.78);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--color-white);
+            text-decoration: underline;
+        }
+
+        .breadcrumb-sep {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.55);
+            user-select: none;
+        }
+
+        .breadcrumb-active {
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 500;
+        }
+
+        /* ==========================================================================
+       Profil Singkat — Sekilas Perusahaan Section
+       ========================================================================== */
+        .about-section {
+            padding: 5.5rem 0;
+            background-color: #eff2e2;
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            align-items: flex-start;
+            gap: 2.75rem;
+        }
+
+        .about-left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .about-card {
+            background-color: var(--color-white);
+            border-radius: 24px;
+            padding: clamp(2rem, 3.2vw, 2.75rem);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .about-card-tagline {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .about-card-title {
+            font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            color: #0f1e2a;
+            margin-bottom: 1.25rem;
+        }
+
+        .about-card-text {
+            font-size: 0.925rem;
+            line-height: 1.7;
+            color: #334155;
+            margin-bottom: 1.15rem;
+        }
+
+        .about-card-text:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-card-text strong {
+            color: #0f1e2a;
+            font-weight: 700;
+        }
+
+        .about-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-profile-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            font-size: 0.925rem;
+            font-weight: 600;
+            padding: 0.85rem 1.85rem;
+            border-radius: 9999px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 14px rgba(21, 55, 74, 0.22);
+            text-decoration: none;
+        }
+
+        .btn-profile-primary:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(21, 55, 74, 0.3);
+        }
+
+        .btn-profile-primary svg {
+            width: 17px;
+            height: 17px;
+            transition: transform 0.25s ease;
+        }
+
+        .btn-profile-primary:hover svg {
+            transform: translateX(4px);
+        }
+
+        .btn-profile-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            background-color: var(--color-white);
+            color: #0f1e2a;
+            font-size: 0.925rem;
+            font-weight: 600;
+            padding: 0.85rem 1.85rem;
+            border-radius: 9999px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            text-decoration: none;
+        }
+
+        .btn-profile-secondary:hover {
+            background-color: #f8fafc;
+            color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-profile-secondary svg {
+            width: 17px;
+            height: 17px;
+            transition: transform 0.25s ease;
+        }
+
+        .btn-profile-secondary:hover svg {
+            transform: translateX(4px);
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(15, 30, 42, 0.08);
+            background-color: #e2e8f0;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 100%;
+            max-height: 440px;
+            object-fit: cover;
+            display: block;
+            border-radius: 24px;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .about-image-wrapper:hover .about-image {
+            transform: scale(1.03);
+        }
+
+        /* ==========================================================================
+       Unit Usaha / Empat Pilar Section
+       ========================================================================== */
+        .units-section {
+            padding: 5.5rem 0;
+            background-color: var(--color-white);
+        }
+
+        .units-header {
+            margin-bottom: 3.5rem;
+            max-width: 820px;
+        }
+
+        .units-title {
+            font-size: clamp(2.1rem, 3.8vw, 2.75rem);
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.025em;
+            color: var(--color-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .units-subtitle {
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: var(--color-text-muted);
+        }
+
+        .units-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.25rem;
+        }
+
+        .unit-card {
+            background-color: var(--color-white);
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+            position: relative;
+            box-shadow: 0 4px 12px rgba(15, 30, 42, 0.03);
+        }
+
+        .unit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(15, 30, 42, 0.08);
+            border-color: #cbd5e1;
+        }
+
+        .unit-card-media {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            border-top-left-radius: 19px;
+            border-top-right-radius: 19px;
+            background-color: #f1f5f9;
+        }
+
+        .unit-card-img-wrap {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .unit-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .unit-card:hover .unit-card-img {
+            transform: scale(1.04);
+        }
+
+        .unit-card-body {
+            padding: 1.75rem 1.75rem 1.5rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .unit-card-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.65rem;
+            letter-spacing: -0.015em;
+        }
+
+        .unit-card-desc {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--color-text-muted);
+            margin-bottom: 1.75rem;
+            flex-grow: 1;
+        }
+
+        .unit-card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.925rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            transition: var(--transition-smooth);
+            align-self: flex-start;
+            text-decoration: none;
+        }
+
+        .unit-card-link svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.25s ease;
+        }
+
+        .unit-card-link:hover {
+            color: var(--color-primary-dark);
+        }
+
+        .unit-card-link:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* ==========================================================================
+       Visi & Misi Section
+       ========================================================================== */
+        .visi-misi-section {
+            padding: 6.5rem 0;
+            background-color: #f8fafc;
+        }
+
+        .section-header {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-tagline {
+            display: inline-block;
+            font-size: 0.875rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #d48b16;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-title {
+            font-size: clamp(2.1rem, 3.8vw, 2.75rem);
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.025em;
+            color: var(--color-primary);
+        }
+
+        .visi-misi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.25rem;
+        }
+
+        .vm-card {
+            background-color: var(--color-white);
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+            position: relative;
+            box-shadow: 0 4px 12px rgba(15, 30, 42, 0.03);
+            padding: 2.5rem 2.25rem;
+        }
+
+        .vm-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(15, 30, 42, 0.08);
+            border-color: #cbd5e1;
+        }
+
+        .vm-icon {
+            width: 52px;
+            height: 52px;
+            background-color: rgba(21, 55, 74, 0.08);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--color-primary);
+        }
+
+        .vm-icon svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .vm-label {
+            font-size: 0.875rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #d48b16;
+            margin-bottom: 0.65rem;
+        }
+
+        .vm-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            letter-spacing: -0.015em;
+        }
+
+        .vm-text {
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: var(--color-text-muted);
+            flex-grow: 1;
+        }
+
+        .vm-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .vm-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--color-text-muted);
+        }
+
+        .vm-list li::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            min-width: 7px;
+            background-color: var(--color-gold);
+            border-radius: 50%;
+            margin-top: 0.52rem;
+        }
+
+        /* ==========================================================================
+       Nilai Perusahaan Section — Nilai yang Menjadi Landasan Kami
+       ========================================================================== */
+        .values-section {
+            padding: 5.5rem 0;
+            background-color: var(--color-white);
+        }
+
+        .values-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr 1fr 1fr;
+            gap: 1.75rem;
+            align-items: stretch;
+        }
+
+        .values-intro {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-right: 0.75rem;
+        }
+
+        .values-tagline {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #d48b16;
+            margin-bottom: 0.75rem;
+        }
+
+        .values-title {
+            font-size: clamp(1.85rem, 2.4vw, 2.35rem);
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.025em;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .values-subtitle {
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: var(--color-text-muted);
+        }
+
+        .value-card {
+            background-color: #eff2e2;
+            border-radius: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: var(--transition-smooth);
+            padding: 2.25rem 1.65rem;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            box-shadow: 0 4px 16px rgba(15, 30, 42, 0.02);
+        }
+
+        .value-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(15, 30, 42, 0.07);
+        }
+
+        .value-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+            color: #0f1e2a;
+        }
+
+        .value-icon svg {
+            width: 44px;
+            height: 44px;
+        }
+
+        .value-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f1e2a;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.01em;
+        }
+
+        .value-desc {
+            font-size: 0.875rem;
+            line-height: 1.65;
+            color: #475569;
+        }
+
+        /* ==========================================================================
+       CTA Banner Section
+       ========================================================================== */
+        .cta-section {
+            padding: 4.5rem 0 3rem 0;
+            background-color: var(--color-white);
+        }
+
+        .cta-container {
+            width: 100%;
+            max-width: 1420px;
+            margin: 0 auto;
+            padding: 0 clamp(1.5rem, 3.5vw, 3.5rem);
+        }
+
+        .cta-banner {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            background:
+                linear-gradient(to right,
+                    rgba(15, 30, 42, 0.6) 0%,
+                    rgba(15, 30, 42, 0.4) 55%,
+                    rgba(15, 30, 42, 0.15) 100%),
+                url('assets/gunungtk.jpg') center 45% / cover no-repeat;
+            padding: 2.5rem 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2.5rem;
+            box-shadow: 0 14px 32px -10px rgba(15, 30, 42, 0.18);
+        }
+
+        .cta-content {
+            max-width: 680px;
+            color: var(--color-white);
+        }
+
+        .cta-title {
+            font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+            color: var(--color-white);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        .cta-subtitle {
+            font-size: clamp(1rem, 1.8vw, 1.15rem);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.92);
+            line-height: 1.6;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-cta-contact {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 1.05rem 2.4rem;
+            border-radius: 9999px;
+            white-space: nowrap;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+            transition: var(--transition-smooth);
+            flex-shrink: 0;
+        }
+
+        .btn-cta-contact svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.25s ease;
+        }
+
+        .btn-cta-contact:hover {
+            background-color: #f8fafc;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-cta-contact:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* ==========================================================================
+       Site Footer
+       ========================================================================== */
+        .site-footer {
+            background-color: var(--color-white);
+            padding: 5rem 0 2.5rem 0;
+            border-top: 1px solid #f1f5f9;
+            width: 100%;
+        }
+
+        .footer-container {
+            width: 100%;
+            max-width: 100%;
+            padding: 0 clamp(2rem, 5vw, 5.5rem);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2.2fr 1fr 1.2fr 1.5fr;
+            gap: clamp(2rem, 4vw, 4.5rem);
+            align-items: flex-start;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .footer-logo {
+            height: 52px;
+            width: auto;
+            max-height: 52px;
+            object-fit: contain;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-tagline-main {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            margin-bottom: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .footer-description {
+            font-size: 0.875rem;
+            line-height: 1.7;
+            color: var(--color-text-muted);
+            max-width: 440px;
+        }
+
+        .footer-col-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            margin-bottom: 1.35rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .footer-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            transition: var(--transition-smooth);
+            display: inline-block;
+        }
+
+        .footer-link:hover {
+            color: var(--color-primary);
+            transform: translateX(3px);
+        }
+
+        .footer-contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .footer-contact-item svg {
+            width: 18px;
+            height: 18px;
+            color: var(--color-primary);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .footer-contact-item a {
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-contact-item a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer-bottom {
+            margin-top: 4.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.825rem;
+            color: #94a3b8;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-values {
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==========================================================================
+       Responsive Styles (Mobile & Tablet)
+       ========================================================================== */
+        @media (max-width: 992px) {
+            .navbar {
+                height: 70px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: var(--color-white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1.5rem 2rem;
+                gap: 1.25rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+                transform: translateY(-10px);
+                opacity: 0;
+                pointer-events: none;
+                transition: all 0.3s ease-in-out;
+            }
+
+            .nav-menu.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .nav-link {
+                font-size: 1.05rem;
+                width: 100%;
+                display: block;
+            }
+
+            .nav-actions {
+                gap: 0.75rem;
+            }
+
+            .btn-contact {
+                padding: 0.55rem 1.25rem;
+                font-size: 0.85rem;
+            }
+
+            .hero-section {
+                min-height: 220px;
+                height: auto;
+                padding: 2.75rem 0;
+                background:
+                    linear-gradient(to bottom,
+                        rgba(15, 30, 42, 0.75) 0%,
+                        rgba(15, 30, 42, 0.5) 100%),
+                    url('assets/sawah.jpg') center 35% / cover no-repeat;
+            }
+
+            .about-section {
+                padding: 4rem 0;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2.25rem;
+            }
+
+            .about-card {
+                padding: 1.75rem;
+            }
+
+            .about-image {
+                max-height: 360px;
+            }
+
+            .units-section {
+                padding: 4.5rem 0;
+            }
+
+            .units-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .unit-card-media {
+                height: 220px;
+            }
+
+            .visi-misi-section {
+                padding: 4.5rem 0;
+            }
+
+            .visi-misi-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .values-section {
+                padding: 4.5rem 0;
+            }
+
+            .values-layout {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.75rem;
+            }
+
+            .values-intro {
+                grid-column: span 2;
+                margin-bottom: 0.5rem;
+                padding-right: 0;
+            }
+
+            .cta-banner {
+                padding: 2.25rem 2rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.75rem;
+            }
+
+            .btn-cta-contact {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.75rem;
+            }
+
+            .footer-brand {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .brand-logo {
+                height: 42px;
+                max-height: 42px;
+            }
+
+            .btn-contact {
+                display: none;
+            }
+
+            .nav-menu .mobile-contact {
+                display: block;
+                width: 100%;
+                margin-top: 0.5rem;
+            }
+
+            .nav-menu .mobile-contact .btn-contact {
+                display: inline-flex;
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero-section {
+                height: 260px;
+            }
+
+            .about-section {
+                padding: 3.25rem 0;
+            }
+
+            .about-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-profile-primary,
+            .btn-profile-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .units-section {
+                padding: 3.5rem 0;
+            }
+
+            .unit-card-media {
+                height: 190px;
+            }
+
+            .visi-misi-section {
+                padding: 3.5rem 0;
+            }
+
+            .values-section {
+                padding: 3.5rem 0;
+            }
+
+            .values-layout {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .values-intro {
+                grid-column: span 1;
+            }
+
+            .cta-section {
+                padding: 3.5rem 0 2rem 0;
+            }
+
+            .cta-banner {
+                padding: 2.25rem 1.75rem;
+                border-radius: 20px;
+                background:
+                    linear-gradient(to bottom,
+                        rgba(15, 30, 42, 0.72) 0%,
+                        rgba(15, 30, 42, 0.5) 100%),
+                    url('assets/gunungtk.jpg') center 45% / cover no-repeat;
+            }
+
+            .footer-container {
+                padding: 0 1.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.25rem;
+            }
+
+            .footer-brand {
+                grid-column: span 1;
+            }
+
+            .footer-bottom {
+                margin-top: 3rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==========================================================================
+       Header / Navbar Section
+       ========================================================================== -->
+    <header class="site-header">
+        <div class="container">
+            <nav class="navbar" aria-label="Navigasi Utama">
+
+                <!-- Logo Brand -->
+                <a href="beranda.html" class="navbar-brand" aria-label="Beranda PT Bintang Bali Bina Persada">
+                    <img src="assets/logo PT.jpg" alt="Logo PT Bintang Bali Bina Persada" class="brand-logo">
+                </a>
+
+                <!-- Daftar Menu Navigasi -->
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item"><a href="beranda.html" class="nav-link">Beranda</a></li>
+                    <li class="nav-item"><a href="tentang-kami.html" class="nav-link active">Tentang Kami</a></li>
+                    <li class="nav-item"><a href="#unit-usaha" class="nav-link">Unit Usaha</a></li>
+                    <li class="nav-item"><a href="beranda.html#visi-misi" class="nav-link">Visi &amp; Misi</a></li>
+                    <li class="nav-item"><a href="#filosofi" class="nav-link">Filosofi</a></li>
+                    <li class="nav-item"><a href="beranda.html#manifesto" class="nav-link">Manifesto</a></li>
+                    <li class="nav-item"><a href="#kontak" class="nav-link">Kontak</a></li>
+
+                    <!-- Tombol Hubungi Kami khusus di dalam dropdown mobile -->
+                    <li class="mobile-contact" style="display: none;">
+                        <a href="#kontak" class="btn-contact">Hubungi Kami</a>
+                    </li>
+                </ul>
+
+                <!-- Action Buttons (Search & Hubungi Kami) -->
+                <div class="nav-actions">
+                    <!-- Tombol Pencarian -->
+                    <button class="search-btn" aria-label="Buka Pencarian" title="Cari">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+
+                    <!-- Tombol Hubungi Kami -->
+                    <a href="#kontak" class="btn-contact">Hubungi Kami</a>
+
+                    <!-- Hamburger Menu Toggle (Mobile) -->
+                    <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu" aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ==========================================================================
+           Hero Section — Tentang Kami
+           ========================================================================== -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <!-- Judul Halaman -->
+                    <h1 class="hero-title">Tentang Kami</h1>
+
+                    <!-- Deskripsi Singkat -->
+                    <p class="hero-subtitle">
+                        Membangun ekosistem bisnis dan inovasi berbasis pengetahuan dan kearifan Bali.
+                    </p>
+
+                    <!-- Breadcrumb -->
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <a href="beranda.html">Beranda</a>
+                        <span class="breadcrumb-sep">&gt;</span>
+                        <span class="breadcrumb-active">Tentang Kami</span>
+                    </nav>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           Profil Singkat — Sekilas Perusahaan
+           ========================================================================== -->
+        <section class="about-section" id="tentang-kami">
+            <div class="container">
+                <div class="about-grid">
+
+                    <!-- Kolom Kiri: Kartu Profil & Tombol Aksi -->
+                    <div class="about-left-col">
+                        <div class="about-card">
+                            <p class="about-card-tagline">Profil Singkat</p>
+                            <h2 class="about-card-title">Sekilas Perusahaan</h2>
+                            <p class="about-card-text">
+                                <strong>PT Bintang Bali Bina Persada (B3P)</strong> adalah perusahaan berbasis
+                                pengetahuan, teknologi, kreativitas, dan pengembangan pengalaman yang dibangun
+                                untuk menghubungkan dunia pendidikan, penelitian, teknologi, industri, penerbitan,
+                                agrikultur, serta hospitality.
+                            </p>
+                            <p class="about-card-text">
+                                B3P dikembangkan bukan hanya sebagai perusahaan yang menawarkan jasa, tetapi
+                                sebagai sebuah business and innovation ecosystem yang menghasilkan berbagai
+                                produk, pengetahuan, teknologi, dan pengalaman yang dapat digunakan oleh masyarakat,
+                                institusi pendidikan, industri, pemerintah, serta berbagai mitra strategis.
+                            </p>
+                        </div>
+
+                        <!-- Tombol Aksi Bawah Kartu -->
+                        <div class="about-actions">
+                            <a href="#filosofi" class="btn-profile-primary">
+                                <span>Lihat Filosofi Kami</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                            <a href="beranda.html#manifesto" class="btn-profile-secondary">
+                                <span>B3P Manifesto</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Foto Gedung B3P -->
+                    <div class="about-right-col">
+                        <div class="about-image-wrapper">
+                            <img src="assets/fotob3p1.png" alt="Kantor Pusat PT Bintang Bali Bina Persada (B3P)"
+                                class="about-image" width="1536" height="1024" loading="lazy">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           Unit Usaha / Empat Pilar Section
+           ========================================================================== -->
+        <section class="units-section" id="unit-usaha">
+            <div class="container">
+                <div class="units-header">
+                    <h2 class="units-title">Empat Pilar untuk Kemajuan Bersama</h2>
+                    <p class="units-subtitle">
+                        B3P mengembangkan empat pilar unit usaha yang saling terintegrasi untuk menghadirkan inovasi dan
+                        nilai tambah bagi masyarakat.
+                    </p>
+                </div>
+
+                <div class="units-grid">
+                    <!-- Unit 1: Bintang Bali Lab -->
+                    <article class="unit-card">
+                        <div class="unit-card-media">
+                            <div class="unit-card-img-wrap">
+                                <img src="assets/bintangbalilab.jpeg"
+                                    alt="Bintang Bali Lab - Inovasi Teknologi Pertanian Modern" class="unit-card-img"
+                                    width="694" height="288" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="unit-card-body">
+                            <h3 class="unit-card-title">Bintang Bali Lab</h3>
+                            <p class="unit-card-desc">Inovasi teknologi untuk masa depan yang baik.</p>
+                            <a href="#kontak" class="unit-card-link">
+                                <span>Selengkapnya</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Unit 2: Bintang Bali Press -->
+                    <article class="unit-card">
+                        <div class="unit-card-media">
+                            <div class="unit-card-img-wrap">
+                                <img src="assets/bintangbalipress.jpg" alt="Bintang Bali Press - Penerbitan dan Edukasi"
+                                    class="unit-card-img" width="1600" height="1067" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="unit-card-body">
+                            <h3 class="unit-card-title">Bintang Bali Press</h3>
+                            <p class="unit-card-desc">Penerbitan dan edukasi untuk generasi mendatang.</p>
+                            <a href="#kontak" class="unit-card-link">
+                                <span>Selengkapnya</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Unit 3: Bintang Bali Living Collection -->
+                    <article class="unit-card">
+                        <div class="unit-card-media">
+                            <div class="unit-card-img-wrap">
+                                <img src="assets/bintangbaliliving.jpg"
+                                    alt="Bintang Bali Living Collection - Hospitality & Villa" class="unit-card-img"
+                                    width="1024" height="683" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="unit-card-body">
+                            <h3 class="unit-card-title">Bintang Bali Living<br>Collection</h3>
+                            <p class="unit-card-desc">Pengalaman hidup terbaik di Bali.</p>
+                            <a href="#kontak" class="unit-card-link">
+                                <span>Selengkapnya</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Unit 4: Bintang Bali Agro -->
+                    <article class="unit-card">
+                        <div class="unit-card-media">
+                            <div class="unit-card-img-wrap">
+                                <img src="assets/bintangbaliagro.jpg"
+                                    alt="Bintang Bali Agro - Pertanian Berkelanjutan Hidroponik" class="unit-card-img"
+                                    width="1600" height="1067" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="unit-card-body">
+                            <h3 class="unit-card-title">Bintang Bali Agro</h3>
+                            <p class="unit-card-desc">Pertanian berkelanjutan untuk kehidupan yang lebih baik.</p>
+                            <a href="#kontak" class="unit-card-link">
+                                <span>Selengkapnya</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           Nilai Perusahaan Section — Nilai yang Menjadi Landasan Kami
+           ========================================================================== -->
+        <section class="values-section" id="filosofi">
+            <div class="container">
+                <div class="values-layout">
+
+                    <!-- Kolom 1: Header / Deskripsi Nilai -->
+                    <div class="values-intro">
+                        <span class="values-tagline">NILAI NILAI PERUSAHAAN</span>
+                        <h2 class="values-title">
+                            Nilai yang Menjadi<br>Landasan Kami
+                        </h2>
+                        <p class="values-subtitle">
+                            Kami menjunjung tinggi nilai-nilai utama yang menjadi pedoman dalam setiap langkah dan karya
+                            kami.
+                        </p>
+                    </div>
+
+                    <!-- Kolom 2: Integritas & Kualitas -->
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <polyline points="9 12 11 14 15 10"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="value-title">Integritas &amp; Kualitas</h3>
+                        <p class="value-desc">
+                            Menjunjung tinggi standar etika, kejujuran ilmiah, dan keunggulan eksekusi.
+                        </p>
+                    </div>
+
+                    <!-- Kolom 3: Kolaborasi Multidisiplin -->
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <h3 class="value-title">Kolaborasi Multidisiplin</h3>
+                        <p class="value-desc">
+                            Mempertemukan akademisi, praktisi industri, dan berbagai bidang keahlian.
+                        </p>
+                    </div>
+
+                    <!-- Kolom 4: Dampak Berkelanjutan -->
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z">
+                                </path>
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                            </svg>
+                        </div>
+                        <h3 class="value-title">Dampak Berkelanjutan</h3>
+                        <p class="value-desc">
+                            Berfokus pada solusi jangka panjang bagi masyarakat dan lingkungan.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           CTA Banner Section
+           ========================================================================== -->
+        <section class="cta-section">
+            <div class="cta-container">
+                <div class="cta-banner">
+                    <div class="cta-content">
+                        <h2 class="cta-title">Mulai Perjalanan Baru Bersama Kami</h2>
+                        <p class="cta-subtitle">
+                            Mari bersama membangun masa depan Bali yang lebih baik melalui inovasi, kolaborasi, dan
+                            berkelanjutan.
+                        </p>
+                    </div>
+                    <a href="#kontak" class="btn-cta-contact">
+                        <span>Hubungi Kami</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================================================
+       Site Footer
+       ========================================================================== -->
+    <footer class="site-footer" id="kontak">
+        <div class="footer-container">
+            <div class="footer-grid">
+
+                <!-- Kolom 1: Profil Perusahaan -->
+                <div class="footer-brand">
+                    <img src="assets/logo PT.jpg" alt="Logo PT Bintang Bali Bina Persada" class="footer-logo"
+                        width="1466" height="1172" loading="lazy">
+                    <p class="footer-tagline-main">Enriching Education, Empowering Expertise, Elevating Experience.</p>
+                    <p class="footer-description">
+                        Menghubungkan dunia pendidikan, penelitian, teknologi, industri, penerbitan, agrikultur, serta
+                        hospitality dalam satu ekosistem inovasi yang berkelanjutan.
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Navigasi -->
+                <div class="footer-col">
+                    <h3 class="footer-col-title">NAVIGASI</h3>
+                    <ul class="footer-links">
+                        <li><a href="beranda.html" class="footer-link">BERANDA</a></li>
+                        <li><a href="tentang-kami.html" class="footer-link">TENTANG KAMI</a></li>
+                        <li><a href="beranda.html#unit-usaha" class="footer-link">UNIT USAHA</a></li>
+                        <li><a href="beranda.html#visi-misi" class="footer-link">VISI MISI</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Eksplorasi -->
+                <div class="footer-col">
+                    <h3 class="footer-col-title">EKSPLORASI</h3>
+                    <ul class="footer-links">
+                        <li><a href="#filosofi" class="footer-link">FILOSOFI PERUSAHAAN</a></li>
+                        <li><a href="beranda.html#manifesto" class="footer-link">THE B3P MANIFESTO</a></li>
+                        <li><a href="beranda.html#kontak" class="footer-link">KONTAK</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Kantor Pusat -->
+                <div class="footer-col">
+                    <h3 class="footer-col-title">KANTOR PUSAT</h3>
+                    <ul class="footer-contact-list">
+                        <li class="footer-contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>Denpasar &amp; Badung, Bali Indonesia</span>
+                        </li>
+                        <li class="footer-contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                            <a href="mailto:info@bintangbalibp.com">info@bintangbalibp.com</a>
+                        </li>
+                        <li class="footer-contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                </path>
+                            </svg>
+                            <a href="tel:+623618900123">+62 361 8900 123</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 PT Bintang Bali Bina Persada. All rights reserved.</p>
+                <p class="footer-values">Knowledge &bull; Innovation &bull; Product &bull; Experience &bull; Impact</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+       JavaScript Interaktif (Toggle Mobile Menu & Responsive Handling)
+       ========================================================================== -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', () => {
+                const isOpen = navMenu.classList.toggle('open');
+                menuToggle.classList.toggle('active');
+                menuToggle.setAttribute('aria-expanded', isOpen);
+            });
+
+            // Menutup menu saat link diklik pada mode mobile
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('open');
+                    menuToggle.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', false);
+                });
+            });
+        }
+    </script>
+
+</body>
+
+</html>
