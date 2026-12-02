@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak – PT Bintang Bali Bina Persada</title>
+    <link rel="icon" type="image/png" href="foto_kontak/logo.png">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+       Reset & Base Styles
+       ========================================================================== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --color-primary: #15374a;
+            --color-primary-dark: #0f2836;
+            --color-text-dark: #1e293b;
+            --color-text-muted: #64748b;
+            --color-white: #ffffff;
+            --color-sage: #eff2e2;
+            --color-accent-teal: #0e7490;
+            --transition-smooth: all 0.25s ease;
+            --container-max-width: 1240px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--color-text-dark);
+            background-color: var(--color-white);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            border: none;
+            background: none;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ==========================================================================
+       Header & Navigation Bar
+       ========================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--color-white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            transition: var(--transition-smooth);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+        }
+
+        /* Logo Area */
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            height: 52px;
+            width: auto;
+            max-height: 52px;
+            object-fit: contain;
+            display: block;
+            transition: var(--transition-smooth);
+        }
+
+        .navbar-brand:hover .brand-logo {
+            opacity: 0.92;
+            transform: scale(1.02);
+        }
+
+        /* Menu Navigasi Tengah */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 1.75rem;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #23272f;
+            padding: 0.5rem 0;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--color-primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-primary);
+            transition: width 0.25s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Actions Kanan (Search & CTA Button) */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .search-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: #1e293b;
+            transition: var(--transition-smooth);
+        }
+
+        .search-btn:hover {
+            background-color: #f1f5f9;
+            color: var(--color-primary);
+        }
+
+        .btn-contact {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            font-size: 0.925rem;
+            font-weight: 600;
+            padding: 0.65rem 1.6rem;
+            border-radius: 9999px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 3px 8px rgba(21, 55, 74, 0.2);
+        }
+
+        .btn-contact:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(21, 55, 74, 0.28);
+        }
+
+        /* Mobile Hamburger Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: #1e293b;
+            transition: var(--transition-smooth);
+            border-radius: 2px;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* ==========================================================================
+       Hero Section — Hubungi Kami
+       ========================================================================== */
+        .hero-section {
+            position: relative;
+            min-height: 240px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(to right,
+                    rgba(14, 28, 32, 0.72) 0%,
+                    rgba(14, 28, 32, 0.50) 55%,
+                    rgba(14, 28, 32, 0.34) 100%),
+                url('foto_kontak/sawah.jpg') center center / cover no-repeat;
+            color: var(--color-white);
+            overflow: hidden;
+        }
+
+        .hero-content {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 4vw, 2.85rem);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--color-white);
+            margin-bottom: 0.55rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+            letter-spacing: -0.01em;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.92);
+            max-width: 650px;
+            line-height: 1.6;
+            margin-bottom: 1.1rem;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.84);
+        }
+
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.84);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--color-white);
+            text-decoration: underline;
+        }
+
+        .breadcrumb-sep {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            user-select: none;
+        }
+
+        .breadcrumb-active {
+            color: #d9e89e;
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+       Main Contact Section (Informasi Kantor & Formulir)
+       ========================================================================== */
+        .contact-section {
+            padding: 5rem 0 5.5rem 0;
+            background-color: var(--color-white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.02fr;
+            gap: 3.5rem;
+            align-items: start;
+        }
+
+        /* Left Column: Informasi Kantor */
+        .contact-eyebrow {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-accent-teal);
+            margin-bottom: 0.65rem;
+        }
+
+        .contact-heading {
+            font-size: clamp(1.7rem, 2.75vw, 2.2rem);
+            font-weight: 800;
+            color: #0f1e2a;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .contact-intro {
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: #475569;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .info-cards-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .info-card {
+            background-color: var(--color-sage);
+            border-radius: 16px;
+            padding: 1.25rem 1.45rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            border: 1px solid rgba(21, 55, 74, 0.04);
+            transition: var(--transition-smooth);
+        }
+
+        .info-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 30, 42, 0.06);
+        }
+
+        .info-card-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0f1e2a;
+            flex-shrink: 0;
+        }
+
+        .info-card-icon svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .info-card-body {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .info-card-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #0f1e2a;
+        }
+
+        .info-card-text {
+            font-size: 0.855rem;
+            line-height: 1.55;
+            color: #475569;
+        }
+
+        .info-card-text a {
+            color: #334155;
+            transition: var(--transition-smooth);
+        }
+
+        .info-card-text a:hover {
+            color: var(--color-primary);
+            text-decoration: underline;
+        }
+
+        /* Right Column: Form Card */
+        .contact-form-card {
+            background-color: var(--color-sage);
+            border-radius: 22px;
+            padding: 2.35rem 2.25rem;
+            border: 1px solid rgba(21, 55, 74, 0.05);
+        }
+
+        .form-card-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #0f1e2a;
+            margin-bottom: 0.35rem;
+            letter-spacing: -0.01em;
+        }
+
+        .form-card-subtitle {
+            font-size: 0.875rem;
+            color: #475569;
+            margin-bottom: 1.65rem;
+            line-height: 1.55;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .form-label .req {
+            color: #0f1e2a;
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: var(--color-white);
+            border: 1.5px solid #f0e6b6;
+            border-radius: 11px;
+            padding: 0.72rem 1rem;
+            font-family: var(--font-main);
+            font-size: 0.885rem;
+            color: #0f1e2a;
+            transition: var(--transition-smooth);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        .form-control:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(21, 55, 74, 0.12);
+        }
+
+        .form-control.is-invalid {
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+
+        select.form-control {
+            cursor: pointer;
+            appearance: auto;
+        }
+
+        textarea.form-control {
+            min-height: 145px;
+            resize: vertical;
+            line-height: 1.55;
+        }
+
+        .field-error {
+            font-size: 0.78rem;
+            color: #b91c1c;
+            font-weight: 500;
+            display: none;
+        }
+
+        .field-error.visible {
+            display: block;
+        }
+
+        .btn-submit-form {
+            margin-top: 0.5rem;
+            width: 100%;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 0.85rem 1.75rem;
+            border-radius: 9999px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 12px rgba(21, 55, 74, 0.22);
+        }
+
+        .btn-submit-form:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(21, 55, 74, 0.28);
+        }
+
+        .btn-submit-form:focus-visible {
+            outline: 3px solid rgba(21, 55, 74, 0.35);
+            outline-offset: 2px;
+        }
+
+        .form-status {
+            margin-top: 0.5rem;
+            padding: 0.95rem 1.15rem;
+            border-radius: 12px;
+            font-size: 0.865rem;
+            line-height: 1.55;
+        }
+
+        .form-status.success {
+            background-color: #ecfdf5;
+            border: 1px solid #86efac;
+            color: #166534;
+        }
+
+        .form-status.error {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+
+        /* ==========================================================================
+       Site Footer
+       ========================================================================== */
+        .site-footer {
+            background-color: var(--color-white);
+            padding: 5rem 0 2.5rem 0;
+            border-top: 1px solid #f1f5f9;
+            width: 100%;
+        }
+
+        .footer-container {
+            width: 100%;
+            max-width: 100%;
+            padding: 0 clamp(2rem, 5vw, 5.5rem);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2.2fr 1fr 1.2fr 1.5fr;
+            gap: clamp(2rem, 4vw, 4.5rem);
+            align-items: flex-start;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .footer-logo {
+            height: 52px;
+            width: auto;
+            max-height: 52px;
+            object-fit: contain;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-tagline-main {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            margin-bottom: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .footer-description {
+            font-size: 0.875rem;
+            line-height: 1.7;
+            color: var(--color-text-muted);
+            max-width: 440px;
+        }
+
+        .footer-col-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            margin-bottom: 1.35rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .footer-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            transition: var(--transition-smooth);
+            display: inline-block;
+        }
+
+        .footer-link:hover {
+            color: var(--color-primary);
+            transform: translateX(3px);
+        }
+
+        .footer-contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .footer-contact-item svg {
+            width: 18px;
+            height: 18px;
+            color: var(--color-primary);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .footer-contact-item a {
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-contact-item a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer-bottom {
+            margin-top: 4.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.825rem;
+            color: #94a3b8;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-values {
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==========================================================================
+       Responsive Styles (Mobile & Tablet)
+       ========================================================================== */
+        @media (max-width: 992px) {
+            .navbar {
+                height: 70px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: var(--color-white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1.5rem 2rem;
+                gap: 1.25rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+                transform: translateY(-10px);
+                opacity: 0;
+                pointer-events: none;
+                transition: all 0.3s ease-in-out;
+            }
+
+            .nav-menu.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .nav-link {
+                font-size: 1.05rem;
+                width: 100%;
+                display: block;
+            }
+
+            .nav-actions {
+                gap: 0.75rem;
+            }
+
+            .btn-contact {
+                padding: 0.55rem 1.25rem;
+                font-size: 0.85rem;
+            }
+
+            .hero-section {
+                min-height: 220px;
+                height: auto;
+                padding: 2.75rem 0;
+            }
+
+            .contact-section {
+                padding: 4rem 0;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.75rem;
+            }
+
+            .footer-brand {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .brand-logo {
+                height: 42px;
+                max-height: 42px;
+            }
+
+            .btn-contact {
+                display: none;
+            }
+
+            .nav-menu .mobile-contact {
+                display: block;
+                width: 100%;
+                margin-top: 0.5rem;
+            }
+
+            .nav-menu .mobile-contact .btn-contact {
+                display: inline-flex;
+                width: 100%;
+                text-align: center;
+            }
+
+            .contact-section {
+                padding: 3.25rem 0 3.75rem 0;
+            }
+
+            .contact-form-card {
+                padding: 1.75rem 1.35rem;
+                border-radius: 18px;
+            }
+
+            .info-card {
+                padding: 1.1rem 1.15rem;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .footer-container {
+                padding: 0 1.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.25rem;
+            }
+
+            .footer-brand {
+                grid-column: span 1;
+            }
+
+            .footer-bottom {
+                margin-top: 3rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==========================================================================
+       Header / Navbar Section
+       ========================================================================== -->
+    <header class="site-header">
+        <div class="container">
+            <nav class="navbar" aria-label="Navigasi Utama">
+
+                <!-- Logo Brand -->
+                <a href="beranda.html" class="navbar-brand" aria-label="Beranda PT Bintang Bali Bina Persada">
+                    <img src="foto_kontak/logo PT.jpg" alt="Logo PT Bintang Bali Bina Persada" class="brand-logo"
+                        width="1466" height="1172">
+                </a>
+
+                <!-- Daftar Menu Navigasi -->
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item"><a href="beranda.html" class="nav-link">Beranda</a></li>
+                    <li class="nav-item"><a href="tentang-kami.html" class="nav-link">Tentang Kami</a></li>
+                    <li class="nav-item"><a href="unit-usaha.html" class="nav-link">Unit Usaha</a></li>
+                    <li class="nav-item"><a href="visi-misi.html" class="nav-link">Visi &amp; Misi</a></li>
+                    <li class="nav-item"><a href="filosofi.html" class="nav-link">Filosofi</a></li>
+                    <li class="nav-item"><a href="manifesto.html" class="nav-link">Manifesto</a></li>
+                    <li class="nav-item"><a href="kontak.html" class="nav-link active">Kontak</a></li>
+
+                    <!-- Tombol Hubungi Kami khusus di dalam dropdown mobile -->
+                    <li class="mobile-contact" style="display: none;">
+                        <a href="#kontak-form" class="btn-contact">Hubungi Kami</a>
+                    </li>
+                </ul>
+
+                <!-- Action Buttons (Search & Hubungi Kami) -->
+                <div class="nav-actions">
+                    <!-- Tombol Pencarian -->
+                    <button class="search-btn" aria-label="Buka Pencarian" title="Cari">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+
+                    <!-- Tombol Hubungi Kami -->
+                    <a href="#kontak-form" class="btn-contact">Hubungi Kami</a>
+
+                    <!-- Hamburger Menu Toggle (Mobile) -->
+                    <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu" aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ==========================================================================
+           Hero Section — Hubungi Kami
+           ========================================================================== -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Hubungi Kami</h1>
+                    <p class="hero-subtitle">
+                        Kami siap berdiskusi mengenai kerjasama riset, penerbitan, agrikultur, maupun kolaborasi bisnis.
+                    </p>
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <a href="beranda.html">Beranda</a>
+                        <span class="breadcrumb-sep">&gt;</span>
+                        <span class="breadcrumb-active">Kontak</span>
+                    </nav>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           Contact Info & Form Section
+           ========================================================================== -->
+        <section class="contact-section" id="kontak-form">
+            <div class="container">
+                <div class="contact-grid">
+
+                    <!-- Kolom Kiri: Informasi Kantor -->
+                    <div class="contact-info-col">
+                        <span class="contact-eyebrow">INFORMASI KANTOR</span>
+                        <h2 class="contact-heading">Mari Terhubung &amp; Berkolaborasi</h2>
+                        <p class="contact-intro">
+                            Pintu kantor dan laboratorium kami selalu terbuka bagi akademisi, peneliti, mitra industri,
+                            dan masyarakat yang memiliki visi kemajuan bersama.
+                        </p>
+
+                        <div class="info-cards-stack">
+
+                            <!-- Alamat Kantor Pusat -->
+                            <div class="info-card">
+                                <div class="info-card-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </div>
+                                <div class="info-card-body">
+                                    <h3 class="info-card-title">Alamat Kantor Pusat</h3>
+                                    <p class="info-card-text">
+                                        Kompleks Inovasi Terpadu B3P, Jl. Sunset Road No. 88, Badung &amp; Denpasar,
+                                        Bali 80361, Indonesia
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Surel Resmi (Email) -->
+                            <div class="info-card">
+                                <div class="info-card-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                    </svg>
+                                </div>
+                                <div class="info-card-body">
+                                    <h3 class="info-card-title">Surel Resmi (Email)</h3>
+                                    <p class="info-card-text">
+                                        <a href="mailto:info@bintangbalibp.com">info@bintangbalibp.com</a><br>
+                                        <a href="mailto:partnership@bintangbalibp.com">partnership@bintangbalibp.com</a>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Telepon & WhatsApp -->
+                            <div class="info-card">
+                                <div class="info-card-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div class="info-card-body">
+                                    <h3 class="info-card-title">Telepon &amp; WhatsApp</h3>
+                                    <p class="info-card-text">
+                                        <a href="tel:+623618900123">+62 361 8900 123 (Office)</a><br>
+                                        <a href="tel:+6281234567890">+62 812 3456 7890 (WhatsApp Care)</a>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Jam Operasional -->
+                            <div class="info-card">
+                                <div class="info-card-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="info-card-body">
+                                    <h3 class="info-card-title">Jam Operasional</h3>
+                                    <p class="info-card-text">
+                                        Senin - Jumat: 08.30 - 17.00 WITA<br>
+                                        Sabtu: 09.00 - 13.00 WITA (Layanan Janji Temu)
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Formulir Pesan -->
+                    <div class="contact-form-card">
+                        <h2 class="form-card-title">Kirimkan Pesan atau Pertanyaan</h2>
+                        <p class="form-card-subtitle">
+                            Lengkapi formulir di bawah ini dan kami akan segera menghubungi Anda.
+                        </p>
+
+                        <form class="contact-form" id="contactForm" novalidate>
+
+                            <div class="form-group">
+                                <label for="namaLengkap" class="form-label">
+                                    Nama Lengkap<span class="req">*</span>
+                                </label>
+                                <input type="text" id="namaLengkap" name="namaLengkap" class="form-control"
+                                    placeholder="Contoh : I Made Ari" autocomplete="name" required
+                                    aria-describedby="errNama">
+                                <span id="errNama" class="field-error"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="alamatEmail" class="form-label">
+                                    Alamat Email <span class="req">*</span>
+                                </label>
+                                <input type="email" id="alamatEmail" name="alamatEmail" class="form-control"
+                                    placeholder="nama@institusi.com" autocomplete="email" required
+                                    aria-describedby="errEmail">
+                                <span id="errEmail" class="field-error"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="nomorTelepon" class="form-label">
+                                    Nomor Telepon / WhatsApp
+                                </label>
+                                <input type="tel" id="nomorTelepon" name="nomorTelepon" class="form-control"
+                                    placeholder="+62 361679****" autocomplete="tel">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="unitUsaha" class="form-label">
+                                    Unit Usaha yang Dituju
+                                </label>
+                                <select id="unitUsaha" name="unitUsaha" class="form-control">
+                                    <option value="Umum / Manajemen B3P" selected>Umum / Manajemen B3P</option>
+                                    <option value="Bintang Bali Lab (Riset Dan Inovasi)">Bintang Bali Lab (Riset Dan
+                                        Inovasi)</option>
+                                    <option value="Bintang Bali Press (Penerbitan)">Bintang Bali Press (Penerbitan)
+                                    </option>
+                                    <option value="Bintang Bali Living Collection (Hospitality)">Bintang Bali Living
+                                        Collection (Hospitality)</option>
+                                    <option value="Bintang Bali Agro (Pertanian)">Bintang Bali Agro (Pertanian)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="pesanKerjasama" class="form-label">
+                                    Pesan atau Topik Kerjasama <span class="req">*</span>
+                                </label>
+                                <textarea id="pesanKerjasama" name="pesanKerjasama" class="form-control" rows="5"
+                                    placeholder="Tuliskan secara singkat maksud pembicaraan, kebutuhan riset, naskah buku, atau bentuk kerjasama..."
+                                    required aria-describedby="errPesan"></textarea>
+                                <span id="errPesan" class="field-error"></span>
+                            </div>
+
+                            <button type="submit" class="btn-submit-form">Kirim Pesan Sekarang</button>
+
+                            <div id="formStatus" class="form-status" role="status" aria-live="polite" hidden></div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================================================
+       Site Footer
+       ========================================================================== -->
+    <footer class="site-footer" id="kontak">
+        <div class="footer-container">
+            <div class="footer-grid">
+
+                <!-- Kolom 1: Profil Perusahaan -->
+                <div class="footer-brand">
+                    <img src="foto_kontak/logo PT.jpg" alt="Logo PT Bintang Bali Bina Persada" class="footer-logo"
+                        width="1466" height="1172" loading="lazy">
+                    <p class="footer-tagline-main">Enriching Education, Empowering Expertise, Elevating Experience.</p>
+                    <p class="footer-description">
+                        Menghubungkan dunia pendidikan, penelitian, teknologi, industri, penerbitan, agrikultur, serta
+                        hospitality dalam satu ekosistem inovasi yang berkelanjutan.
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Navigasi -->
+                <div class="footer-col">
+                    <h3 class="footer-col-title">NAVIGASI</h3>
+                    <ul class="footer-links">
+                        <li><a href="beranda.html" class="footer-link">BERANDA</a></li>
+                        <li><a href="tentang-kami.html" class="footer-link">TENTANG KAMI</a></li>
+                        <li><a href="unit-usaha.html" class="footer-link">UNIT USAHA</a></li>
+                        <li><a href="visi-misi.html" class="footer-link">VISI MISI</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Eksplorasi -->
+                <div class="footer-col">
+                    <h3 class="footer-col-title">EKSPLORASI</h3>
+                    <ul class="footer-links">
+                        <li><a href="filosofi.html" class="footer-link">FILOSOFI PERUSAHAAN</a></li>
+                        <li><a href="manifesto.html" class="footer-link">THE B3P MANIFESTO</a></li>
+                        <li><a href="kontak.html" class="footer-link">KONTAK</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Kantor Pusat -->
+                <div class="footer-col">
+                    <h3 class="footer-col-title">KANTOR PUSAT</h3>
+                    <ul class="footer-contact-list">
+                        <li class="footer-contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>Denpasar &amp; Badung, Bali Indonesia</span>
+                        </li>
+                        <li class="footer-contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                            <a href="mailto:info@bintangbalibp.com">info@bintangbalibp.com</a>
+                        </li>
+                        <li class="footer-contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                </path>
+                            </svg>
+                            <a href="tel:+623618900123">+62 361 8900 123</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 PT Bintang Bali Bina Persada. All rights reserved.</p>
+                <p class="footer-values">Knowledge &bull; Innovation &bull; Product &bull; Experience &bull; Impact</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+       JavaScript Interaktif (Mobile Menu & Validasi Formulir Kontak)
+       ========================================================================== -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', () => {
+                const isOpen = navMenu.classList.toggle('open');
+                menuToggle.classList.toggle('active');
+                menuToggle.setAttribute('aria-expanded', isOpen);
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('open');
+                    menuToggle.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', false);
+                });
+            });
+        }
+
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+
+        if (contactForm && formStatus) {
+            const fields = [
+                {
+                    input: document.getElementById('namaLengkap'),
+                    err: document.getElementById('errNama'),
+                    validate: (val) => val.trim() ? '' : 'Mohon isi nama lengkap Anda.'
+                },
+                {
+                    input: document.getElementById('alamatEmail'),
+                    err: document.getElementById('errEmail'),
+                    validate: (val) => {
+                        const trimmed = val.trim();
+                        if (!trimmed) return 'Mohon isi alamat email Anda.';
+                        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+                            return 'Format email belum valid (contoh: nama@institusi.com).';
+                        }
+                        return '';
+                    }
+                },
+                {
+                    input: document.getElementById('pesanKerjasama'),
+                    err: document.getElementById('errPesan'),
+                    validate: (val) => val.trim() ? '' : 'Mohon tuliskan pesan atau topik kerjasama Anda.'
+                }
+            ];
+
+            fields.forEach(({ input, err, validate }) => {
+                input.addEventListener('input', () => {
+                    if (input.classList.contains('is-invalid')) {
+                        const msg = validate(input.value);
+                        if (!msg) {
+                            input.classList.remove('is-invalid');
+                            input.removeAttribute('aria-invalid');
+                            err.textContent = '';
+                            err.classList.remove('visible');
+                        }
+                    }
+                });
+            });
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                formStatus.hidden = true;
+                formStatus.className = 'form-status';
+
+                let firstInvalid = null;
+
+                fields.forEach(({ input, err, validate }) => {
+                    const msg = validate(input.value);
+                    if (msg) {
+                        input.classList.add('is-invalid');
+                        input.setAttribute('aria-invalid', 'true');
+                        err.textContent = msg;
+                        err.classList.add('visible');
+                        if (!firstInvalid) firstInvalid = input;
+                    } else {
+                        input.classList.remove('is-invalid');
+                        input.removeAttribute('aria-invalid');
+                        err.textContent = '';
+                        err.classList.remove('visible');
+                    }
+                });
+
+                if (firstInvalid) {
+                    firstInvalid.focus();
+                    return;
+                }
+
+                const nama = document.getElementById('namaLengkap').value.trim();
+                const unit = document.getElementById('unitUsaha').value;
+
+                formStatus.textContent =
+                    `Terima kasih, ${nama}. Pesan Anda untuk ${unit} telah tercatat. Tim kami akan segera menghubungi Anda.`;
+                formStatus.className = 'form-status success';
+                formStatus.hidden = false;
+                contactForm.reset();
+            });
+        }
+    </script>
+
+</body>
+
+</html>
