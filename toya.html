@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOYA – Bintang Bali Lab | PT Bintang Bali Bina Persada</title>
+    <link rel="icon" type="image/png" href="foto_toya/logo.png">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+       Reset & Base Styles
+       ========================================================================== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --color-primary: #15374a;
+            --color-primary-dark: #0f2836;
+            --color-text-dark: #1e293b;
+            --color-text-muted: #64748b;
+            --color-white: #ffffff;
+            --transition-smooth: all 0.25s ease;
+            --container-max-width: 1240px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--color-text-dark);
+            background-color: var(--color-white);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            border: none;
+            background: none;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ==========================================================================
+       Header & Navigation Bar
+       ========================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--color-white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            transition: var(--transition-smooth);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            height: 52px;
+            width: auto;
+            max-height: 52px;
+            object-fit: contain;
+            display: block;
+            transition: var(--transition-smooth);
+        }
+
+        .navbar-brand:hover .brand-logo {
+            opacity: 0.92;
+            transform: scale(1.02);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 1.75rem;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #23272f;
+            padding: 0.5rem 0;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-primary);
+            transition: width 0.25s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .search-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: #1e293b;
+            transition: var(--transition-smooth);
+        }
+
+        .search-btn:hover {
+            background-color: #f1f5f9;
+            color: var(--color-primary);
+        }
+
+        .btn-contact {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            font-size: 0.925rem;
+            font-weight: 600;
+            padding: 0.65rem 1.6rem;
+            border-radius: 9999px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 3px 8px rgba(21, 55, 74, 0.2);
+        }
+
+        .btn-contact:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(21, 55, 74, 0.28);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: #1e293b;
+            transition: var(--transition-smooth);
+            border-radius: 2px;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* ==========================================================================
+       Hero Section — TOYA
+       ========================================================================== */
+        .hero-section {
+            position: relative;
+            min-height: 255px;
+            display: flex;
+            align-items: center;
+            padding: 2.5rem 0;
+            background:
+                linear-gradient(to right,
+                    rgba(14, 28, 16, 0.74) 0%,
+                    rgba(14, 28, 16, 0.5) 55%,
+                    rgba(14, 28, 16, 0.24) 100%),
+                url('foto_toya/padi.jpg') center center / cover no-repeat;
+            color: var(--color-white);
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 680px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 0.25rem;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--color-white);
+            margin-bottom: 0.35rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+            letter-spacing: -0.015em;
+        }
+
+        .hero-lead-sub {
+            font-size: clamp(1rem, 1.5vw, 1.125rem);
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.96);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.9rem, 1.3vw, 0.985rem);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.55;
+            margin-bottom: 1rem;
+            max-width: 580px;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            font-size: 0.835rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.84);
+        }
+
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.84);
+            transition: var(--transition-smooth);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--color-white);
+            text-decoration: underline;
+        }
+
+        .breadcrumb-sep {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.6);
+            user-select: none;
+        }
+
+        .breadcrumb-active {
+            color: #d9e89e;
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+       Section: Mengenal TOYA
+       ========================================================================== */
+        .about-toya-section {
+            padding: 4rem 0 3.25rem 0;
+            background-color: var(--color-white);
+        }
+
+        .about-toya-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.25fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-toya-media {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 14px 30px rgba(15, 30, 42, 0.1);
+            background-color: #f1f5f9;
+        }
+
+        .about-toya-img {
+            width: 100%;
+            height: auto;
+            max-height: 295px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .about-toya-media:hover .about-toya-img {
+            transform: scale(1.03);
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .about-toya-heading {
+            font-size: clamp(1.45rem, 2.2vw, 1.75rem);
+            font-weight: 800;
+            color: #0f1e2a;
+            letter-spacing: -0.015em;
+            margin-bottom: 0.9rem;
+        }
+
+        .about-toya-text {
+            font-size: 0.975rem;
+            line-height: 1.72;
+            color: #334155;
+        }
+
+        /* ==========================================================================
+       Section: Bagaimana TOYA Bekerja? (Dark Navy Card)
+       ========================================================================== */
+        .how-section {
+            padding: 0 0 3.5rem 0;
+            background-color: var(--color-white);
+        }
+
+        .how-card {
+            background-color: var(--color-primary);
+            border-radius: 22px;
+            padding: 2.5rem 2.75rem 2.75rem 2.75rem;
+            color: var(--color-white);
+            box-shadow: 0 18px 36px -12px rgba(21, 55, 74, 0.28);
+        }
+
+        .how-header {
+            max-width: 680px;
+            margin-bottom: 2.25rem;
+        }
+
+        .how-eyebrow {
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.72);
+            margin-bottom: 0.45rem;
+            display: block;
+        }
+
+        .how-title {
+            font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+            font-weight: 700;
+            color: var(--color-white);
+            margin-bottom: 0.55rem;
+        }
+
+        .how-subtitle {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .how-steps {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .how-step {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .how-icon-circle {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+            transition: var(--transition-smooth);
+        }
+
+        .how-step:hover .how-icon-circle {
+            transform: translateY(-2px);
+        }
+
+        .how-icon-circle svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .how-step-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--color-white);
+            margin-bottom: 0.35rem;
+        }
+
+        .how-step-desc {
+            font-size: 0.8rem;
+            line-height: 1.48;
+            color: rgba(255, 255, 255, 0.84);
+            max-width: 160px;
+        }
+
+        .how-arrow {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.35rem;
+            margin-top: 0.9rem;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        /* ==========================================================================
+       Section: Fitur & Keunggulan TOYA
+       ========================================================================== */
+        .features-section {
+            padding: 0 0 3.5rem 0;
+            background-color: var(--color-white);
+        }
+
+        .features-heading {
+            font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+            font-weight: 800;
+            color: #0f1e2a;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.35rem;
+        }
+
+        .feature-card {
+            background-color: var(--color-white);
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 1.4rem 1.3rem;
+            box-shadow: 0 3px 10px rgba(15, 30, 42, 0.02);
+            transition: var(--transition-smooth);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(15, 30, 42, 0.06);
+            border-color: #cbd5e1;
+        }
+
+        .feature-icon-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: #dbe6ea;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.9rem;
+        }
+
+        .feature-icon-badge svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .feature-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #0f1e2a;
+            margin-bottom: 0.35rem;
+        }
+
+        .feature-desc {
+            font-size: 0.82rem;
+            line-height: 1.5;
+            color: #475569;
+        }
+
+        /* ==========================================================================
+       Section: Manfaat TOYA
+       ========================================================================== */
+        .benefits-section {
+            padding: 0 0 3.75rem 0;
+            background-color: var(--color-white);
+        }
+
+        .benefits-heading {
+            font-size: clamp(1.45rem, 2.4vw, 1.8rem);
+            font-weight: 800;
+            color: #0f1e2a;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.65rem;
+        }
+
+        .benefit-card {
+            background-color: var(--color-white);
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 1.6rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.15rem;
+            box-shadow: 0 3px 12px rgba(15, 30, 42, 0.03);
+            transition: var(--transition-smooth);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(15, 30, 42, 0.07);
+            border-color: #cbd5e1;
+        }
+
+        .benefit-icon-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .benefit-icon-circle svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .benefit-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f1e2a;
+            margin-bottom: 0.25rem;
+        }
+
+        .benefit-desc {
+            font-size: 0.84rem;
+            line-height: 1.5;
+            color: #475569;
+        }
+
+        /* ==========================================================================
+       Section: Galeri TOYA (TOYA dalam Pengembangan)
+       ========================================================================== */
+        .gallery-section {
+            padding: 0 0 4rem 0;
+            background-color: var(--color-white);
+        }
+
+        .gallery-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1fr 1fr 1fr;
+            gap: 1.35rem;
+            align-items: center;
+        }
+
+        .gallery-heading {
+            font-size: clamp(1.25rem, 1.9vw, 1.45rem);
+            font-weight: 800;
+            color: #0f1e2a;
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.015em;
+        }
+
+        .gallery-subtitle {
+            font-size: 0.875rem;
+            line-height: 1.6;
+            color: #475569;
+        }
+
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            background-color: #f1f5f9;
+            box-shadow: 0 8px 20px rgba(15, 30, 42, 0.08);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.04);
+        }
+
+        /* ==========================================================================
+       Section: CTA Banner (Standardized Size)
+       ========================================================================== */
+        .cta-banner-section {
+            padding: 1rem 0 5rem 0;
+            background-color: var(--color-white);
+        }
+
+        .cta-banner-card {
+            position: relative;
+            border-radius: 22px;
+            overflow: hidden;
+            background:
+                linear-gradient(to right,
+                    rgba(14, 28, 18, 0.74) 0%,
+                    rgba(14, 28, 18, 0.52) 55%,
+                    rgba(14, 28, 18, 0.28) 100%),
+                url('foto_toya/kebun.jpg') center 55% / cover no-repeat;
+            padding: 2.35rem 3rem;
+            min-height: 168px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2.5rem;
+            box-shadow: 0 16px 36px -10px rgba(14, 28, 18, 0.24);
+        }
+
+        .cta-banner-content {
+            max-width: 720px;
+            color: var(--color-white);
+        }
+
+        .cta-banner-title {
+            font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: -0.015em;
+            margin-bottom: 0.45rem;
+            color: var(--color-white);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-banner-desc {
+            font-size: clamp(0.9rem, 1.3vw, 0.975rem);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.92);
+            line-height: 1.55;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-cta-white {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            background-color: var(--color-white);
+            color: #0f1e2a;
+            font-size: 0.925rem;
+            font-weight: 600;
+            padding: 0.85rem 2.25rem;
+            border-radius: 9999px;
+            white-space: nowrap;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+            transition: var(--transition-smooth);
+            flex-shrink: 0;
+        }
+
+        .btn-cta-white svg {
+            width: 17px;
+            height: 17px;
+            transition: transform 0.25s ease;
+        }
+
+        .btn-cta-white:hover {
+            background-color: #f8fafc;
+            color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-cta-white:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* ==========================================================================
+       Site Footer
+       ========================================================================== */
+        .site-footer {
+            background-color: var(--color-white);
+            padding: 5rem 0 2.5rem 0;
+            border-top: 1px solid #f1f5f9;
+            width: 100%;
+        }
+
+        .footer-container {
+            width: 100%;
+            max-width: 100%;
+            padding: 0 clamp(2rem, 5vw, 5.5rem);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2.2fr 1fr 1.2fr 1.5fr;
+            gap: clamp(2rem, 4vw, 4.5rem);
+            align-items: flex-start;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .footer-logo {
+            height: 52px;
+            width: auto;
+            max-height: 52px;
+            object-fit: contain;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-tagline-main {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            margin-bottom: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .footer-description {
+            font-size: 0.875rem;
+            line-height: 1.7;
+            color: var(--color-text-muted);
+            max-width: 440px;
+        }
+
+        .footer-col-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            margin-bottom: 1.35rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .footer-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            transition: var(--transition-smooth);
+            display: inline-block;
+        }
+
+        .footer-link:hover {
+            color: var(--color-primary);
+            transform: translateX(3px);
+        }
+
+        .footer-contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .footer-contact-item svg {
+            width: 18px;
+            height: 18px;
+            color: var(--color-primary);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .footer-contact-item a {
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-contact-item a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer-bottom {
+            margin-top: 4.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.825rem;
+            color: #94a3b8;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-values {
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==========================================================================
+       Responsive Styles (Mobile & Tablet)
+       ========================================================================== */
+        @media (max-width: 992px) {
+            .navbar {
+                height: 70px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: var(--color-white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1.5rem 2rem;
+                gap: 1.25rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+                transform: translateY(-10px);
+                opacity: 0;
+                pointer-events: none;
+                transition: all 0.3s ease-in-out;
+            }
+
+            .nav-menu.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .nav-link {
+                font-size: 1.05rem;
+                width: 100%;
+                display: block;
+            }
+
+            .nav-actions {
+                gap: 0.75rem;
+            }
+
+            .btn-contact {
+                padding: 0.55rem 1.25rem;
+                font-size: 0.85rem;
+            }
+
+            .hero-section {
+                min-height: 230px;
+                padding: 2.5rem 0;
+            }
+
+            .about-toya-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .how-steps {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.5rem;
+            }
+
+            .how-arrow {
+                display: none;
+            }
+
+            .how-step {
+                flex: 0 0 calc(33.33% - 1rem);
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 1.15rem;
+            }
+
+            .gallery-layout {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.25rem;
+            }
+
+            .gallery-intro {
+                grid-column: span 2;
+            }
+
+            .cta-banner-card {
+                padding: 2.25rem 2rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+
+            .btn-cta-white {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.75rem;
+            }
+
+            .footer-brand {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .brand-logo {
+                height: 42px;
+                max-height: 42px;
+            }
+
+            .btn-contact {
+                display: none;
+            }
+
+            .nav-menu .mobile-contact {
+                display: block;
+                width: 100%;
+                margin-top: 0.5rem;
+            }
+
+            .nav-menu .mobile-contact .btn-contact {
+                display: inline-flex;
+                width: 100%;
+                text-align: center;
+            }
+
+            .about-toya-section {
+                padding: 3rem 0 2.5rem 0;
+            }
+
+            .how-card {
+                padding: 1.85rem 1.35rem;
+                border-radius: 18px;
+            }
+
+            .how-step {
+                flex: 0 0 calc(50% - 0.75rem);
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-intro {
+                grid-column: span 1;
+            }
+
+            .cta-banner-section {
+                padding: 0.5rem 0 3.75rem 0;
+            }
+
+            .cta-banner-card {
+                padding: 2rem 1.35rem;
+                border-radius: 18px;
+            }
+
+            .footer-container {
+                padding: 0 1.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.25rem;
+            }
+
+            .footer-brand {
+                grid-column: span 1;
+            }
+
+            .footer-bottom {
+                margin-top: 3rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==========================================================================
+       Header / Navbar Section
+       ========================================================================== -->
+    <header class="site-header">
+        <div class="container">
+            <nav class="navbar" aria-label="Navigasi Utama">
+
+                <!-- Logo Brand -->
+                <a href="beranda.html" class="navbar-brand" aria-label="Beranda PT Bintang Bali Bina Persada">
+                    <img src="foto_toya/logo PT.jpg" alt="Logo PT Bintang Bali Bina Persada" class="brand-logo"
+                        width="1466" height="1172">
+                </a>
+
+                <!-- Daftar Menu Navigasi -->
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item"><a href="beranda.html" class="nav-link">Beranda</a></li>
+                    <li class="nav-item"><a href="tentang-kami.html" class="nav-link">Tentang Kami</a></li>
+                    <li class="nav-item"><a href="unit-usaha.html" class="nav-link active">Unit Usaha</a></li>
+                    <li class="nav-item"><a href="visi-misi.html" class="nav-link">Visi &amp; Misi</a></li>
+                    <li class="nav-item"><a href="filosofi.html" class="nav-link">Filosofi</a></li>
+                    <li class="nav-item"><a href="manifesto.html" class="nav-link">Manifesto</a></li>
+                    <li class="nav-item"><a href="kontak.html" class="nav-link">Kontak</a></li>
+
+                    <!-- Tombol Hubungi Kami khusus di dalam dropdown mobile -->
+                    <li class="mobile-contact" style="display: none;">
+                        <a href="kontak.html" class="btn-contact">Hubungi Kami</a>
+                    </li>
+                </ul>
+
+                <!-- Action Buttons (Search & Hubungi Kami) -->
+                <div class="nav-actions">
+                    <!-- Tombol Pencarian -->
+                    <button class="search-btn" aria-label="Buka Pencarian" title="Cari">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+
+                    <!-- Tombol Hubungi Kami -->
+                    <a href="kontak.html" class="btn-contact">Hubungi Kami</a>
+
+                    <!-- Hamburger Menu Toggle (Mobile) -->
+                    <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu" aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ==========================================================================
+           Hero Section — TOYA
+           ========================================================================== -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <p class="hero-eyebrow">Bintang Bali Lab</p>
+                    <h1 class="hero-title">TOYA</h1>
+                    <p class="hero-lead-sub">Teknologi Pertanian untuk Mendukung Smart Farming</p>
+                    <p class="hero-subtitle">
+                        Solusi teknologi pertanian yang dikembangkan untuk membantu proses budidaya menjadi lebih
+                        efisien, terukur, dan berkelanjutan.
+                    </p>
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <a href="beranda.html">Beranda</a>
+                        <span class="breadcrumb-sep">&gt;</span>
+                        <a href="unit-usaha.html">Unit Usaha</a>
+                        <span class="breadcrumb-sep">&gt;</span>
+                        <a href="bintang-bali-lab.html">Bintang Bali Lab</a>
+                        <span class="breadcrumb-sep">&gt;</span>
+                        <span class="breadcrumb-active">TOYA</span>
+                    </nav>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           Section: Tentang TOYA (Mengenal TOYA)
+           ========================================================================== -->
+        <section class="about-toya-section">
+            <div class="container">
+                <div class="about-toya-grid">
+
+                    <div class="about-toya-media">
+                        <img src="foto_toya/toya.jpg" alt="Mengenal TOYA - Smart Farming Bintang Bali Lab"
+                            class="about-toya-img" width="1259" height="832" loading="lazy">
+                    </div>
+
+                    <div>
+                        <span class="section-eyebrow">TENTANG TOYA</span>
+                        <h2 class="about-toya-heading">Mengenal TOYA</h2>
+                        <p class="about-toya-text">
+                            TOYA merupakan salah satu inovasi Bintang Bali Lab yang dikembangkan untuk mendukung
+                            penerapan teknologi dalam bidang pertanian. TOYA membantu menghadirkan proses pertanian
+                            yang lebih modern dengan memanfaatkan teknologi untuk meningkatkan efisiensi dan pengelolaan
+                            budidaya. Pengembangan TOYA didasari oleh berbagai kendala yang sering dihadapi dalam
+                            sistem pertanian konvensional.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           Section: Cara Kerja TOYA (Bagaimana TOYA Bekerja?)
+           ========================================================================== -->
+        <section class="how-section">
+            <div class="container">
+                <div class="how-card">
+
+                    <div class="how-header">
+                        <span class="how-eyebrow">CARA KERJA TOYA</span>
+                        <h2 class="how-title">Bagaimana TOYA Bekerja?</h2>
+                        <p class="how-subtitle">
+                            TOYA bekerja dengan mengintegrasikan teknologi sensor, IoT, dan sistem monitoring untuk
+                            membantu petani dalam mengelola lahan pertanian secara lebih mudah dan efektif.
+                        </p>
+                    </div>
+
+                    <div class="how-steps">
+
+                        <!-- 1. Kondisi Pertanian -->
+                        <div class="how-step">
+                            <div class="how-icon-circle" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 20h10"></path>
+                                    <path d="M10 20c5.5-2.5.8-6.4 3-10"></path>
+                                    <path
+                                        d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z">
+                                    </path>
+                                    <path
+                                        d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="how-step-title">Kondisi Pertanian</h3>
+                            <p class="how-step-desc">Pengguna menentukan kebutuhan dan kondisi budidaya.</p>
+                        </div>
+
+                        <span class="how-arrow" aria-hidden="true">&rarr;</span>
+
+                        <!-- 2. Pengumpulan Data -->
+                        <div class="how-step">
+                            <div class="how-icon-circle" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
+                                    <path d="M12 12v9"></path>
+                                    <path d="m16 16-4-4-4 4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="how-step-title">Pengumpulan Data</h3>
+                            <p class="how-step-desc">Mengumpulkan informasi yang dibutuhkan.</p>
+                        </div>
+
+                        <span class="how-arrow" aria-hidden="true">&rarr;</span>
+
+                        <!-- 3. Monitoring -->
+                        <div class="how-step">
+                            <div class="how-icon-circle" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                                    <path d="M8 21h8"></path>
+                                    <path d="M12 17v4"></path>
+                                    <path d="m7 11 3-3 3 2 4-4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="how-step-title">Monitoring</h3>
+                            <p class="how-step-desc">Memantau kondisi pertanian.</p>
+                        </div>
+
+                        <span class="how-arrow" aria-hidden="true">&rarr;</span>
+
+                        <!-- 4. Analisis -->
+                        <div class="how-step">
+                            <div class="how-icon-circle" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path
+                                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="how-step-title">Analisis</h3>
+                            <p class="how-step-desc">Informasi digunakan untuk membantu pengelolaan.</p>
+                        </div>
+
+                        <span class="how-arrow" aria-hidden="true">&rarr;</span>
+
+                        <!-- 5. Keputusan -->
+                        <div class="how-step">
+                            <div class="how-icon-circle" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22v-7"></path>
+                                    <path d="M7 10.5c2 0 3.8.8 5 2 1.2-1.2 3-2 5-2 0 2.5-1.6 4.5-5 4.5S7 13 7 10.5z">
+                                    </path>
+                                    <path d="M9 5.5C9 3.8 10.3 2.5 12 2.5s3 1.3 3 3-1.3 3-3 3-3-1.3-3-3z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="how-step-title">Keputusan</h3>
+                            <p class="how-step-desc">Data membantu menentukan tindakan yang sesuai.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           Section: Fitur & Keunggulan TOYA
+           ========================================================================== -->
+        <section class="features-section">
+            <div class="container">
+                <span class="section-eyebrow">FITUR &amp; KEUNGGULAN</span>
+                <h2 class="features-heading">Fitur &amp; Keunggulan TOYA</h2>
+
+                <div class="features-grid">
+
+                    <!-- 1. Teknologi Pertanian -->
+                    <article class="feature-card">
+                        <div class="feature-icon-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z">
+                                </path>
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Teknologi Pertanian</h3>
+                        <p class="feature-desc">Pemanfaatan teknologi untuk mendukung proses budidaya.</p>
+                    </article>
+
+                    <!-- 2. Monitoring -->
+                    <article class="feature-card">
+                        <div class="feature-icon-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                                <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Monitoring</h3>
+                        <p class="feature-desc">Membantu memantau kondisi pertanian secara lebih terukur.</p>
+                    </article>
+
+                    <!-- 3. Efisiensi -->
+                    <article class="feature-card">
+                        <div class="feature-icon-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path
+                                    d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Efisiensi</h3>
+                        <p class="feature-desc">Mendukung pengelolaan sumber daya secara lebih efektif.</p>
+                    </article>
+
+                    <!-- 4. Smart Farming -->
+                    <article class="feature-card">
+                        <div class="feature-icon-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20v-8"></path>
+                                <path d="M12 12c-3.5 0-6-2.2-6-5.5C9.5 6.5 12 8.5 12 12Z"></path>
+                                <path d="M12 12c3.5 0 6-2.2 6-5.5C14.5 6.5 12 8.5 12 12Z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Smart Farming</h3>
+                        <p class="feature-desc">Mendorong penerapan pertanian berbasis teknologi.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           Section: Manfaat TOYA
+           ========================================================================== -->
+        <section class="benefits-section">
+            <div class="container">
+                <span class="section-eyebrow">MANFAAT TOYA</span>
+                <h2 class="benefits-heading">Manfaat TOYA</h2>
+
+                <div class="benefits-grid">
+
+                    <!-- 1. Efisiensi -->
+                    <article class="benefit-card">
+                        <div class="benefit-icon-circle" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z">
+                                </path>
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="benefit-title">Efisiensi</h3>
+                            <p class="benefit-desc">Membantu proses pertanian menjadi lebih efisien.</p>
+                        </div>
+                    </article>
+
+                    <!-- 2. Produktivitas -->
+                    <article class="benefit-card">
+                        <div class="benefit-icon-circle" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                                <path d="M8 21h8"></path>
+                                <path d="M12 17v4"></path>
+                                <path d="m7 11 3-3 3 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="benefit-title">Produktivitas</h3>
+                            <p class="benefit-desc">Mendukung pengelolaan budidaya yang lebih optimal.</p>
+                        </div>
+                    </article>
+
+                    <!-- 3. Teknologi -->
+                    <article class="benefit-card">
+                        <div class="benefit-icon-circle" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                                <rect x="9" y="9" width="6" height="6"></rect>
+                                <path d="M15 2v2"></path>
+                                <path d="M15 20v2"></path>
+                                <path d="M2 15h2"></path>
+                                <path d="M2 9h2"></path>
+                                <path d="M20 15h2"></path>
+                                <path d="M20 9h2"></path>
+                                <path d="M9 2v2"></path>
+                                <path d="M9 20v2"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="benefit-title">Teknologi</h3>
+                            <p class="benefit-desc">Menghadirkan pendekatan pertanian berbasis teknologi.</p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           Section: Galeri TOYA (TOYA dalam Pengembangan)
+           ========================================================================== -->
+        <section class="gallery-section">
+            <div class="container">
+                <div class="gallery-layout">
+
+                    <div class="gallery-intro">
+                        <span class="section-eyebrow">GALERI TOYA</span>
+                        <h2 class="gallery-heading">TOYA dalam Pengembangan</h2>
+                        <p class="gallery-subtitle">
+                            Dokumentasi pengembangan dan penerapan TOYA dalam mendukung inovasi pertanian.
+                        </p>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="foto_toya/toya1.jpg" alt="Aplikasi Mobile TOYA untuk Monitoring Pertanian"
+                            class="gallery-img" width="1400" height="933" loading="lazy">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="foto_toya/toya2.png" alt="Instalasi Pipa dan Sensor Hidroponik TOYA"
+                            class="gallery-img" width="766" height="510" loading="lazy">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="foto_toya/toya3.png" alt="Pemantauan Tanaman Hidroponik TOYA"
+                            class="gallery-img" width="690" height="460" loading="lazy">
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           Section: CTA Banner (Tertarik dengan TOYA?)
+           ========================================================================== -->
+        <section class="cta-banner-section">
+            <div class="container">
+                <div class="cta-banner-card">
+                    <div class="cta-banner-content">
+                        <h2 class="cta-banner-title">Tertarik dengan TOYA?</h2>
+                        <p class="cta-banner-desc">
+                            Kenali lebih jauh inovasi teknologi pertanian yang dikembangkan Bintang Bali Lab.
+                        </p>
+                    </div>
+                    <a href="kontak.html" class="btn-cta-white">
+                        <span>Hubungi Kami</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================================================
+       Site Footer
+       ========================================================================== -->
+    <footer class="site-footer" id="kontak">
+        <div class="footer-container">
+            <div class="footer-grid">
+
+                <!-- Kolom 1: Profil Perusahaan -->
+                <div class="footer-brand">
+                    <img src="foto_toya/logo PT.jpg" alt="Logo PT Bintang Bali Bina Persada" class="footer-logo"
+                        width="1466" height="1172" loading="lazy">
+                    <p class="footer-tagline-main">Enriching Education, Empowering Expertise, Elevating Experience.</p>
+                    <p class="footer-description">
+                        Menghubungkan dunia pendidikan, penelitian, teknologi, industri, penerbitan, agrikultur, serta
+                        hospitality dalam satu ekosistem inovasi yang berkelanjutan.
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Navigasi -->
+                <div class="footer-col">
+                    <h3 class="footer-col-title">NAVIGASI</h3>
+                    <ul class="footer-links">
+                        <li><a href="beranda.html" class="footer-link">BERANDA</a></li>
+                        <li><a href="tentang-kami.html" class="footer-link">TENTANG KAMI</a></li>
+                        <li><a href="unit-usaha.html" class="footer-link">UNIT USAHA</a></li>
+                        <li><a href="visi-misi.html" class="footer-link">VISI MISI</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Eksplorasi -->
+                <div class="footer-col">
+                    <h3 class="footer-col-title">EKSPLORASI</h3>
+                    <ul class="footer-links">
+                        <li><a href="filosofi.html" class="footer-link">FILOSOFI PERUSAHAAN</a></li>
+                        <li><a href="manifesto.html" class="footer-link">THE B3P MANIFESTO</a></li>
+                        <li><a href="kontak.html" class="footer-link">KONTAK</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Kantor Pusat -->
+                <div class="footer-col">
+                    <h3 class="footer-col-title">KANTOR PUSAT</h3>
+                    <ul class="footer-contact-list">
+                        <li class="footer-contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>Denpasar &amp; Badung, Bali Indonesia</span>
+                        </li>
+                        <li class="footer-contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                            <a href="mailto:info@bintangbalibp.com">info@bintangbalibp.com</a>
+                        </li>
+                        <li class="footer-contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                </path>
+                            </svg>
+                            <a href="tel:+623618900123">+62 361 8900 123</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 PT Bintang Bali Bina Persada. All rights reserved.</p>
+                <p class="footer-values">Knowledge &bull; Innovation &bull; Product &bull; Experience &bull; Impact</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+       JavaScript Interaktif (Toggle Mobile Menu & Responsive Handling)
+       ========================================================================== -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', () => {
+                const isOpen = navMenu.classList.toggle('open');
+                menuToggle.classList.toggle('active');
+                menuToggle.setAttribute('aria-expanded', isOpen);
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('open');
+                    menuToggle.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', false);
+                });
+            });
+        }
+    </script>
+
+</body>
+
+</html>
